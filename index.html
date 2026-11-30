@@ -20,6 +20,7 @@
   @font-face { font-family: "Cormorant SBI"; src: url("assets/cormorant-sbi.woff") format("woff"); font-weight: 600; font-style: italic; font-display: swap; }
 
   :root {
+    --row: 40px; --links-h: calc(var(--row) * 3); --links-b: max(14px, env(safe-area-inset-bottom));
     --u: calc(min(100vw, 480px) / 1170);        /* 1 design px of the 1170-wide drafts */
     --ink: #1a1919; --dim: #8c887f; --light: #ece8dd;
     --paper: #ece8dd url("assets/paper.png");
@@ -35,9 +36,13 @@
   /* ---------- pages ---------- */
   .page { display: none; }
   .site[data-page="main"] .page.main, .site[data-page="prompt"] .page.prompt, .site[data-page="banners"] .page.banners { display: block; }
-  .photo { display: block; width: 100%; height: auto; aspect-ratio: 1170 / 1300; }
-  .main .photo { aspect-ratio: 1170 / 1320; }
-  .screen { min-height: 100svh; display: flex; flex-direction: column; }   /* first screen of a page */
+  /* first screen of every page = exactly one phone screen, no scrolling */
+  .screen { position: relative; height: 100svh; min-height: 480px; display: flex; flex-direction: column; overflow: hidden; }
+  .shot { flex: 1 1 0; min-height: 0; max-height: calc(min(100vw, 480px) * 1300 / 1170); overflow: hidden; }
+  .main .shot { max-height: calc(min(100vw, 480px) * 1320 / 1170); }
+  .photo { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 72%; }
+  .content { flex: none; padding-bottom: calc(var(--links-h) + var(--links-b)); }
+  .main .content { padding-bottom: calc(var(--links-b) + 6px); }   /* MAIN text sits beside the links (left vs right) */
 
   /* ---------- playlist (sits on the black top of every photo, below the phone's status bar) ---------- */
   .player {
@@ -55,7 +60,7 @@
   .knob { position: absolute; top: 50%; width: 9px; height: 9px; margin: -4px 0 0 -4.5px; border-radius: 50%; background: var(--light); left: 0; }
 
   /* ---------- MAIN ---------- */
-  .rules { padding: calc(100 * var(--u)) calc(90 * var(--u)) 0; font-size: max(calc(30 * var(--u)), 12.5px); line-height: 1.66; }
+  .rules { padding-top: calc(70 * var(--u)); padding-left: calc(90 * var(--u)); padding-right: calc(90 * var(--u)); font-size: max(calc(30 * var(--u)), 12.5px); line-height: 1.66; }
   .rules p + p { margin-top: .9em; }
   .hl { position: relative; z-index: 0; white-space: nowrap; }
   .hl::before {
@@ -66,9 +71,8 @@
   .hl.v3::before { background-image: url("assets/hl3.png"); }
 
   /* bottom-right links, same spot on every page */
-  .links { margin-top: auto; padding: calc(60 * var(--u)) calc(90 * var(--u)) max(calc(40 * var(--u)), env(safe-area-inset-bottom));
-           display: flex; flex-direction: column; align-items: flex-end; }
-  .links a { display: block; font-size: max(calc(40 * var(--u)), 15px); line-height: 1; padding: max(calc(36 * var(--u)), 14px) 0 max(calc(36 * var(--u)), 14px) 3em; }
+  .links { position: absolute; right: calc(90 * var(--u)); bottom: var(--links-b); display: flex; flex-direction: column; align-items: flex-end; }
+  .links a { display: flex; align-items: center; justify-content: flex-end; height: var(--row); padding-left: 2.5em; font-size: max(calc(40 * var(--u)), 15px); line-height: 1; }
   .links a.k, .links a.s { margin-right: -.04em; }     /* K and S look short against T, N: nudge them out */
 
   /* ---------- PAIR post-it, only after scrolling past the first screen of MAIN ---------- */
@@ -84,16 +88,16 @@
   @media (hover: hover) { .postit:hover .kao { opacity: 0; } .postit:hover .pop { opacity: 1; } }
 
   /* ---------- PROMPT ---------- */
-  .list { padding: calc(80 * var(--u)) calc(90 * var(--u)) 0; }
-  .row { display: flex; align-items: center; min-height: max(calc(118 * var(--u)), 46px); }
+  .list { padding-top: calc(50 * var(--u)); padding-left: calc(90 * var(--u)); padding-right: calc(90 * var(--u)); }
+  .row { display: flex; align-items: center; min-height: 44px; }
   .row .name { flex: 1; font-size: max(calc(36 * var(--u)), 14px); }
   .row .copy { font-size: max(calc(30 * var(--u)), 12.5px); padding: 12px 0 12px 14px; transition: opacity .2s; }
   .row .copy.c { margin-right: calc(70 * var(--u)); }
   .row .copy.on { opacity: .3; }
 
   /* ---------- BANNERS ---------- */
-  .ex { padding: calc(70 * var(--u)) calc(90 * var(--u)) 0; font-size: max(calc(30 * var(--u)), 12.5px); }
-  .friends { display: grid; grid-template-columns: 1fr 1fr; gap: calc(30 * var(--u)); padding: calc(40 * var(--u)) calc(90 * var(--u)) 0; }
+  .ex { padding: calc(60 * var(--u)) calc(90 * var(--u)) 0; font-size: max(calc(30 * var(--u)), 12.5px); }
+  .friends { display: grid; grid-template-columns: 1fr 1fr; gap: calc(30 * var(--u)); padding: calc(36 * var(--u)) calc(90 * var(--u)) 0; }
   .friends a { position: relative; display: block; aspect-ratio: 200 / 70; overflow: hidden; border-radius: calc(14 * var(--u)); }
   .friends img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: var(--pos, 50% 50%);
                  transform: scale(var(--zoom, 1)); transform-origin: var(--pos, 50% 50%); }
@@ -119,8 +123,8 @@
   <!-- MAIN -->
   <section class="page main" aria-label="MAIN">
     <div class="screen">
-      <img class="photo" src="assets/photo-main.webp" alt="" width="1170" height="1320">
-      <div class="rules">
+      <div class="shot"><img class="photo" src="assets/photo-main.webp" alt="" width="1170" height="1320"></div>
+      <div class="content rules">
         <p><span class="hl">성인 여성</span><br>성인 여성만 받습니다.</p>
         <p><span class="hl v2">극오픈 | 반이입</span><br><span class="hl v3">1T1D 및 추가 온리 배려 X</span><br>탐라 내 자연발생 온리만 배려해 드리는 편입니다.</p>
         <p>로그, 짤뽑 + 기타<br>케이브덕, 티팟, 유니챗 (+마리나라)<br>고정 페르소나 하나만 사용합니다.</p>
@@ -144,8 +148,8 @@
   <!-- PROMPT -->
   <section class="page prompt" aria-label="PROMPT">
     <div class="screen">
-      <img class="photo" src="assets/photo-prompt.webp" alt="" width="1170" height="1300" loading="lazy">
-      <div class="list">
+      <div class="shot"><img class="photo" src="assets/photo-prompt.webp" alt="" width="1170" height="1300" loading="lazy"></div>
+      <div class="content list">
         <div class="row"><span class="name">PERSONA</span><button class="copy c" data-k="PERSONA">COPY</button><button class="copy" data-k="PERSONA_UC">UC</button></div>
         <div class="row"><span class="name">VITTORIO</span><button class="copy c" data-k="VITTORIO">COPY</button><button class="copy" data-k="VITTORIO_UC">UC</button></div>
         <div class="row"><span class="name">LORENZO</span><button class="copy c" data-k="LORENZO">COPY</button><button class="copy" data-k="LORENZO_UC">UC</button></div>
@@ -163,8 +167,8 @@
   <!-- BANNERS -->
   <section class="page banners" aria-label="BANNERS">
     <div class="screen">
-      <img class="photo" src="assets/photo-banners.webp" alt="" width="1170" height="1300" loading="lazy">
-      <p class="ex">상시교환</p>
+      <div class="shot"><img class="photo" src="assets/photo-banners.webp" alt="" width="1170" height="1300" loading="lazy"></div>
+      <div class="content"><p class="ex">상시교환</p>
       <div class="friends">
         <!-- 배너 추가: 이 아래에 한 줄씩 (두 칸씩 쌓임)
         <a href="사이트 주소" target="_blank" rel="noopener"><img src="assets/파일.jpg" alt="이름"></a>
@@ -173,7 +177,7 @@
         <a href="https://p3e9k.naru.pub/#" target="_blank" rel="noopener"><img src="assets/p3e9k.jpg" alt="빈계정" style="--pos: 50% 5%"></a>
         <a href="https://hearttoteal.lovable.app/" target="_blank" rel="noopener"><img src="assets/teal.jpg" alt="틸하트" style="--pos: 50% 40%"></a>
         <a href="https://palely.me/@somed4y/" target="_blank" rel="noopener"><img src="https://lwudusogucvuiwglulzh.supabase.co/storage/v1/object/public/images/sites/fa060429-6f78-4da3-a2de-e12a84c5a968/sitebn_1792158424371.jpg" alt="Secret Lucky Charm"></a>
-      </div>
+      </div></div>
       <nav class="links">
         <a href="#main">MAIN</a>
         <a class="k" href="https://asked.kr/profile/DDPPLLAA?lang=ko" target="_blank" rel="noopener">ASK</a>
