@@ -26,12 +26,13 @@
     --paper: #ece8dd url("assets/paper.png");
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { background: #1d1c1b; scrollbar-gutter: stable; }   /* browser bars take their colour from here */   /* MAIN scrolls (post-it), others don't: keep the column from jumping sideways */
+  html { background: #ece8dd; scrollbar-gutter: stable; }   /* browser bars take their colour from here */   /* MAIN scrolls (post-it), others don't: keep the column from jumping sideways */
   body { background: transparent; color: var(--ink); font-family: "MonoKR", "Noto Sans Mono CJK KR", ui-monospace, monospace;
          -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
   a, button { color: inherit; font: inherit; text-decoration: none; background: none; border: 0; cursor: pointer; }
 
-  .site { position: relative; width: min(100vw, 480px); margin: 0 auto; background: var(--paper); min-height: 100vh; min-height: 100lvh; overflow-x: clip; }   /* clip, not hidden: hidden would break the sticky header */
+  .site { position: relative; width: min(100vw, 480px); margin: 0 auto; background: var(--paper); min-height: 100vh; min-height: 100dvh; overflow-x: clip; }
+  .site::before { content: ""; position: absolute; left: 0; right: 0; top: -100vh; height: 100vh; background: #1d1c1b; }   /* dark only above the page (pull-down bounce) */   /* clip, not hidden: hidden would break the sticky header */
 
   /* ---------- pages ---------- */
   .page { display: none; }
