@@ -41,7 +41,18 @@
   .head { position: sticky; top: 0; z-index: 3; background: #1d1c1b; }
   .head::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 4px; background: var(--paper); }   /* covers the seam iOS draws under a pinned header */
   .shot { overflow: hidden; }                          /* photo always shown whole, scaled to the screen width */
-  .photo { display: block; width: 100%; height: auto; margin-top: calc(16px + env(safe-area-inset-top) - 178 * var(--u)); }   /* trim the photo's top by as much as the player moved up, so player → character spacing stays the same */
+  .photo { display: block; width: 100%; height: auto; }
+
+
+  /* character is its own layer over the photo so it can wobble */
+  .shot { position: relative; }
+  .char { position: absolute; display: block; height: auto; cursor: pointer; -webkit-user-drag: none; user-select: none;
+          transform-origin: var(--ox) 100%; will-change: transform; -webkit-tap-highlight-color: transparent; }
+  .char.shake { animation: shake .7s cubic-bezier(.36,.07,.19,.97); }
+  @keyframes shake {
+    0% { transform: rotate(0) } 15% { transform: rotate(-7deg) } 30% { transform: rotate(6deg) } 45% { transform: rotate(-4deg) }
+    60% { transform: rotate(3deg) } 75% { transform: rotate(-1.5deg) } 100% { transform: rotate(0) } }
+  @media (prefers-reduced-motion: reduce) { .char.shake { animation: none; } }
 
   /* ---------- playlist (sits on the black top of every photo, below the phone's status bar) ---------- */
   .player {
@@ -121,7 +132,7 @@
 
   <!-- MAIN -->
   <section class="page main" aria-label="MAIN">
-    <div class="head"><div class="shot"><img class="photo" src="assets/photo-main.webp" alt="" width="1170" height="1300"></div><nav class="links"><a href="#main" class="cur" aria-current="page">MAIN</a><a href="https://asked.kr/profile/DDPPLLAA?lang=ko" target="_blank" rel="noopener">ASK</a><a href="#prompt">PROMPT</a><a href="#banners">BANNERS</a></nav></div>
+    <div class="head"><div class="shot"><img class="photo" src="assets/photo-main.webp" alt="" width="1170" height="931"><img class="char" src="assets/char-main.webp" alt="" draggable="false" style="left:33.504%;top:19.764%;width:47.863%;--ox:46.3%"></div><nav class="links"><a href="#main" class="cur" aria-current="page">MAIN</a><a href="https://asked.kr/profile/DDPPLLAA?lang=ko" target="_blank" rel="noopener">ASK</a><a href="#prompt">PROMPT</a><a href="#banners">BANNERS</a></nav></div>
       <div class="content rules">
         <p><span class="hl">성인 여성</span><br>성인 여성만 받습니다.</p>
         <p><span class="hl v2">극오픈 | 반이입</span><br><span class="hl v3">1T1D 및 추가 온리 배려 X</span><br>탐라 내 자연발생 온리만 배려해 드리는 편입니다.</p>
@@ -139,7 +150,7 @@
 
   <!-- PROMPT -->
   <section class="page prompt" aria-label="PROMPT">
-    <div class="head"><div class="shot"><img class="photo" src="assets/photo-prompt.webp" alt="" width="1170" height="1300" loading="lazy"></div><nav class="links"><a href="#main">MAIN</a><a href="https://asked.kr/profile/DDPPLLAA?lang=ko" target="_blank" rel="noopener">ASK</a><a href="#prompt" class="cur" aria-current="page">PROMPT</a><a href="#banners">BANNERS</a></nav></div>
+    <div class="head"><div class="shot"><img class="photo" src="assets/photo-prompt.webp" alt="" width="1170" height="931" loading="lazy"><img class="char" src="assets/char-prompt.webp" alt="" draggable="false" style="left:2.308%;top:25.671%;width:76.667%;--ox:43.9%"></div><nav class="links"><a href="#main">MAIN</a><a href="https://asked.kr/profile/DDPPLLAA?lang=ko" target="_blank" rel="noopener">ASK</a><a href="#prompt" class="cur" aria-current="page">PROMPT</a><a href="#banners">BANNERS</a></nav></div>
       <div class="content list">
         <div class="row"><span class="name">PERSONA</span><button class="copy c" data-k="PERSONA">COPY</button><button class="copy" data-k="PERSONA_UC">UC</button></div>
         <div class="row"><span class="name">VITTORIO</span><button class="copy c" data-k="VITTORIO">COPY</button><button class="copy" data-k="VITTORIO_UC">UC</button></div>
@@ -151,7 +162,7 @@
 
   <!-- BANNERS -->
   <section class="page banners" aria-label="BANNERS">
-    <div class="head"><div class="shot"><img class="photo" src="assets/photo-banners.webp" alt="" width="1170" height="1300" loading="lazy"></div><nav class="links"><a href="#main">MAIN</a><a href="https://asked.kr/profile/DDPPLLAA?lang=ko" target="_blank" rel="noopener">ASK</a><a href="#prompt">PROMPT</a><a href="#banners" class="cur" aria-current="page">BANNERS</a></nav></div>
+    <div class="head"><div class="shot"><img class="photo" src="assets/photo-banners.webp" alt="" width="1170" height="931" loading="lazy"><img class="char" src="assets/char-banners.webp" alt="" draggable="false" style="left:21.197%;top:22.879%;width:57.521%;--ox:55.5%"></div><nav class="links"><a href="#main">MAIN</a><a href="https://asked.kr/profile/DDPPLLAA?lang=ko" target="_blank" rel="noopener">ASK</a><a href="#prompt">PROMPT</a><a href="#banners" class="cur" aria-current="page">BANNERS</a></nav></div>
       <div class="content"><p class="ex">상시교환</p>
       <div class="friends">
         <!-- 배너 추가: 이 아래에 한 줄씩 (두 칸씩 쌓임)
@@ -257,6 +268,25 @@ document.querySelectorAll(".friends a").forEach(a => {
     e.preventDefault(); document.querySelectorAll(".friends a.on").forEach(x => x.classList.remove("on")); a.classList.add("on");
   });
 });
+
+/* ---------- character wobble: tap = big shake, scrolling = small sway ---------- */
+document.querySelectorAll(".char").forEach(c => c.addEventListener("click", () => {
+  c.style.transform = ""; c.classList.remove("shake"); void c.offsetWidth; c.classList.add("shake");
+}));
+document.querySelectorAll(".char").forEach(c => c.addEventListener("animationend", () => c.classList.remove("shake")));
+let lastY = scrollY, sway = 0, vel = 0, raf = 0;
+function tick() {
+  vel += -sway * .12; vel *= .82; sway += vel;                 // spring back to rest
+  const c = document.querySelector(".page." + site.dataset.page + " .char");
+  if (c && !c.classList.contains("shake")) c.style.transform = `rotate(${sway.toFixed(2)}deg)`;
+  raf = (Math.abs(sway) > .02 || Math.abs(vel) > .02) ? requestAnimationFrame(tick) : 0;
+}
+addEventListener("scroll", () => {
+  const d = scrollY - lastY; lastY = scrollY;
+  vel += Math.max(-1.2, Math.min(1.2, d * .08));                // nudge by scroll speed, capped
+  if (!raf) raf = requestAnimationFrame(tick);
+}, { passive: true });
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) { removeEventListener("scroll", tick); }
 
 show();
 </script>
