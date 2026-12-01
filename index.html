@@ -47,7 +47,7 @@
   /* character is its own layer over the photo so it can wobble */
   .shot { position: relative; }
   .char { position: absolute; display: block; height: auto; cursor: pointer; -webkit-user-drag: none; user-select: none;
-          transform-origin: var(--ox) 100%; will-change: transform; -webkit-tap-highlight-color: transparent; }
+          transform-origin: 50% 45%; will-change: transform; -webkit-tap-highlight-color: transparent; }
   .char.shake { animation: shake .7s cubic-bezier(.36,.07,.19,.97); }
   @keyframes shake {
     0% { transform: rotate(0) } 15% { transform: rotate(-7deg) } 30% { transform: rotate(6deg) } 45% { transform: rotate(-4deg) }
@@ -269,24 +269,32 @@ document.querySelectorAll(".friends a").forEach(a => {
   });
 });
 
-/* ---------- character wobble: tap = big shake, scrolling = small sway ---------- */
-document.querySelectorAll(".char").forEach(c => c.addEventListener("click", () => {
-  c.style.transform = ""; c.classList.remove("shake"); void c.offsetWidth; c.classList.add("shake");
-}));
-document.querySelectorAll(".char").forEach(c => c.addEventListener("animationend", () => c.classList.remove("shake")));
-let lastY = scrollY, sway = 0, vel = 0, raf = 0;
+/* ---------- character flutter: limp, floaty, no fixed pivot ----------
+   three loose springs (tilt, sideways drift, bob) with different speeds, so the body
+   lags and overshoots out of step like a paper doll caught in air */
+const S = { r: [0, 0], x: [0, 0], y: [0, 0], k: [0, 0] };          // [value, velocity]
+const K = { r: [.035, .93], x: [.022, .94], y: [.05, .9], k: [.06, .88] };   // [stiffness, damping] — soft & slow
+let raf = 0, lastY = scrollY;
+function kick(r, x, y, k) { S.r[1] += r; S.x[1] += x; S.y[1] += y; S.k[1] += k; if (!raf) raf = requestAnimationFrame(tick); }
 function tick() {
-  vel += -sway * .12; vel *= .82; sway += vel;                 // spring back to rest
+  let moving = false;
+  for (const n in S) { const v = S[n], [st, dp] = K[n]; v[1] = (v[1] - v[0] * st) * dp; v[0] += v[1]; if (Math.abs(v[0]) > .01 || Math.abs(v[1]) > .01) moving = true; }
   const c = document.querySelector(".page." + site.dataset.page + " .char");
-  if (c && !c.classList.contains("shake")) c.style.transform = `rotate(${sway.toFixed(2)}deg)`;
-  raf = (Math.abs(sway) > .02 || Math.abs(vel) > .02) ? requestAnimationFrame(tick) : 0;
+  if (c) c.style.transform = `translate(${S.x[0].toFixed(2)}%, ${S.y[0].toFixed(2)}%) rotate(${S.r[0].toFixed(2)}deg) skewX(${S.k[0].toFixed(2)}deg)`;
+  raf = moving ? requestAnimationFrame(tick) : 0;
 }
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.querySelectorAll(".char").forEach(c => c.addEventListener("click", () => {
+  if (still) return;
+  const s = Math.random() < .5 ? -1 : 1;                          // flops a different way each time
+  kick(s * 2.6, -s * 1.1, -2.4, s * 2.2);
+}));
 addEventListener("scroll", () => {
   const d = scrollY - lastY; lastY = scrollY;
-  vel += Math.max(-1.2, Math.min(1.2, d * .08));                // nudge by scroll speed, capped
-  if (!raf) raf = requestAnimationFrame(tick);
+  if (still || !d) return;
+  const f = Math.max(-1, Math.min(1, d / 40));
+  kick(f * .5, 0, f * .6, -f * .5);                               // drifts against the scroll, a little
 }, { passive: true });
-if (matchMedia("(prefers-reduced-motion: reduce)").matches) { removeEventListener("scroll", tick); }
 
 show();
 </script>
