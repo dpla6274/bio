@@ -26,8 +26,8 @@
     --paper: #ece8dd url("assets/paper.png");
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { background: #1d1c1b; scrollbar-gutter: stable; }   /* MAIN scrolls (post-it), others don't: keep the column from jumping sideways */
-  body { background: var(--paper); color: var(--ink); font-family: "MonoKR", "Noto Sans Mono CJK KR", ui-monospace, monospace;
+  html { background: #1d1c1b; scrollbar-gutter: stable; }   /* browser bars take their colour from here */   /* MAIN scrolls (post-it), others don't: keep the column from jumping sideways */
+  body { background: #1d1c1b; color: var(--ink); font-family: "MonoKR", "Noto Sans Mono CJK KR", ui-monospace, monospace;
          -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
   a, button { color: inherit; font: inherit; text-decoration: none; background: none; border: 0; cursor: pointer; }
 
@@ -37,14 +37,15 @@
   .page { display: none; }
   .site[data-page="main"] .page.main, .site[data-page="prompt"] .page.prompt, .site[data-page="banners"] .page.banners { display: block; }
   /* header (photo + menu) stays put; only what's below it scrolls */
-  .head { position: sticky; top: 0; z-index: 3; background: var(--paper); }
+  .head { position: sticky; top: -1px; z-index: 3; background: var(--paper); padding-top: 1px; transform: translateZ(0); }
+  .head::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 4px; background: var(--paper); }   /* covers the seam iOS draws under a pinned header */
   .shot { overflow: hidden; }                          /* photo always shown whole, scaled to the screen width */
-  .photo { display: block; width: 100%; height: auto; }
+  .photo { display: block; width: 100%; height: auto; margin-top: calc(16px + env(safe-area-inset-top) - 178 * var(--u)); }   /* trim the photo's top by as much as the player moved up, so player → character spacing stays the same */
 
   /* ---------- playlist (sits on the black top of every photo, below the phone's status bar) ---------- */
   .player {
     position: fixed; z-index: 6; left: 50%; transform: translateX(-50%); width: calc(min(100vw, 480px) - 180 * var(--u));
-    top: max(calc(env(safe-area-inset-top) + 14px), calc(178 * var(--u)));
+    top: calc(env(safe-area-inset-top) + 16px);   /* right under the browser's address bar */
     display: flex; align-items: center; gap: calc(38 * var(--u)); color: var(--light);
   }
   .player button { display: grid; place-items: center; width: max(calc(54 * var(--u)), 28px); height: max(calc(54 * var(--u)), 28px); margin: -6px; }
