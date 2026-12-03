@@ -316,7 +316,7 @@ document.querySelectorAll(".friends a").forEach(a => {
    - SCROLL: 스크롤할 때 흔들리는 세기
    - RELEASE: 드래그를 놓았을 때 말랑하게 출렁이는 세기 */
 const SQUASH = 1, TAP = 0.7, SCROLL = 1, RELEASE = 1;
-const S = {}, K = { r: [.011, .955], x: [.014, .96], y: [.022, .95], k: [.03, .94], q: [.05, .95] };   // [탄성, 감쇠]
+const S = {}, K = { r: [.011, .955], x: [.014, .96], y: [.022, .95], k: [.03, .90], q: [.05, .90] };   // [탄성, 감쇠]
 for (const n in K) S[n] = { v: 0, d: 0, t: 0 };                       // value, velocity, target
 let raf = 0, lastY = scrollY;
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
