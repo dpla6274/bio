@@ -14,16 +14,16 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://dpla6274.github.io/bio/assets/og.jpg">
 <meta name="theme-color" content="#1d1c1b">
-<link rel="preload" href="assets/mono-kr.woff?v=12021441" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/mono-kr.woff?v=12031522" as="font" type="font/woff" crossorigin>
 <style>
-  @font-face { font-family: "MonoKR"; src: url("assets/mono-kr.woff?v=12021441") format("woff"); font-display: swap; }
-  @font-face { font-family: "Cormorant SBI"; src: url("assets/cormorant-sbi.woff?v=12021441") format("woff"); font-weight: 600; font-style: italic; font-display: swap; }
+  @font-face { font-family: "MonoKR"; src: url("assets/mono-kr.woff?v=12031522") format("woff"); font-display: swap; }
+  @font-face { font-family: "Cormorant SBI"; src: url("assets/cormorant-sbi.woff?v=12031522") format("woff"); font-weight: 600; font-style: italic; font-display: swap; }
 
   :root {
     --row: 40px; --links-h: calc(var(--row) * 3); --tb: 0px; --links-b: calc(max(14px, env(safe-area-inset-bottom)) + var(--tb));
     --u: calc(min(100vw, 480px) / 1170);        /* 1 design px of the 1170-wide drafts */
     --ink: #1a1919; --dim: #8c887f; --light: #ece8dd;
-    --paper: #ece8dd url("assets/paper.png?v=12021441");
+    --paper: #ece8dd url("assets/paper.png?v=12031522");
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { background: #ece8dd; scrollbar-gutter: stable; }   /* browser bars take their colour from here */   /* MAIN scrolls (post-it), others don't: keep the column from jumping sideways */
@@ -48,7 +48,7 @@
   .shot { position: relative; }
   .char { position: absolute; display: block; height: auto; cursor: pointer; -webkit-user-drag: none; user-select: none;
           transform-origin: 50% 45%; will-change: transform; -webkit-tap-highlight-color: transparent; }
-  .char.shake { animation: shake .7s cubic-bezier(.36,.07,.19,.97); }
+  
   @keyframes shake {
     0% { transform: rotate(0) } 15% { transform: rotate(-7deg) } 30% { transform: rotate(6deg) } 45% { transform: rotate(-4deg) }
     60% { transform: rotate(3deg) } 75% { transform: rotate(-1.5deg) } 100% { transform: rotate(0) } }
@@ -75,10 +75,10 @@
   .hl { position: relative; z-index: 0; white-space: nowrap; }
   .hl::before {
     content: ""; position: absolute; z-index: -1; left: -.3em; right: -.35em; top: .12em; bottom: .02em;
-    background: url("assets/hl1.png?v=12021441") center / 100% 100% no-repeat; opacity: .9;
+    background: url("assets/hl1.png?v=12031522") center / 100% 100% no-repeat; opacity: .9;
   }
-  .hl.v2::before { background-image: url("assets/hl2.png?v=12021441"); }
-  .hl.v3::before { background-image: url("assets/hl3.png?v=12021441"); }
+  .hl.v2::before { background-image: url("assets/hl2.png?v=12031522"); }
+  .hl.v3::before { background-image: url("assets/hl3.png?v=12031522"); }
 
   /* menu: all four, same place on every page, right under the photo */
   .links { display: flex; justify-content: space-between; padding: 0 calc(90 * var(--u)); background: var(--paper); }
@@ -89,7 +89,7 @@
   .pair { display: flex; justify-content: center; padding: 34vh 0 140px; }
   .postit {
     position: relative; width: calc(640 * var(--u)); aspect-ratio: 946 / 1048;
-    background: url("assets/postit.webp?v=12021441") center / 100% 100% no-repeat; transform: rotate(2deg);
+    background: url("assets/postit.webp?v=12031522") center / 100% 100% no-repeat; transform: rotate(2deg);
   }
   .postit span { position: absolute; left: 0; right: 0; top: 60%; transform: translateY(-50%); text-align: center; white-space: nowrap; transition: opacity .25s ease; }
   .postit .kao { font-size: max(calc(34 * var(--u)), 12px); color: #302c28; }
@@ -105,9 +105,9 @@
   .row .copy.c { margin-right: calc(4.6em - 14px); }   /* room for both full-length highlights side by side */
   .row .copy { position: relative; z-index: 0; }
   .row .copy::before { content: ""; position: absolute; z-index: -1; left: calc(50% + 7px); width: 5.4em; transform: translateX(-50%); top: 10px; bottom: 8px;   /* same length for COPY and UC, centred on the text (button has 14px tap padding on the left) */
-    background: url("assets/hl2.png?v=12021441") center / 100% 100% no-repeat;
+    background: url("assets/hl2.png?v=12031522") center / 100% 100% no-repeat;
     clip-path: inset(0 100% 0 0); transition: clip-path .5s cubic-bezier(.3, .6, .4, 1); }
-  .row .copy:not(.c)::before { width: 3.4em; background-image: url("assets/hl3.png?v=12021441"); }
+  .row .copy:not(.c)::before { width: 3.4em; background-image: url("assets/hl3.png?v=12031522"); }
   .row .copy.on::before { clip-path: inset(0 0 0 0); }
   .row .copy.on { -webkit-text-stroke: .025em currentColor; }
 
@@ -158,11 +158,11 @@
     <button class="next" aria-label="10초 앞으로"><svg viewBox="0 0 24 24"><path d="M3 3l14 9-14 9z"/><rect x="18" y="3" width="3" height="18"/></svg></button>
     <div class="track" id="track"><div class="fill" id="fill"></div><div class="knob" id="knob"></div></div>
   </div>
-  <audio id="audio" src="assets/audio/track.mp3?v=12021441" preload="none"></audio>
+  <audio id="audio" src="assets/audio/track.mp3?v=12031522" preload="none"></audio>
 
   <!-- MAIN -->
   <section class="page main" aria-label="MAIN">
-    <div class="head"><div class="shot"><img class="photo" src="assets/photo-main.webp?v=12021441" alt="" width="1170" height="931"><img class="char" src="assets/char-main.webp?v=12021441" alt="" draggable="false" style="left:33.504%;top:19.764%;width:47.863%;--ox:46.3%"></div><nav class="links"><a href="#main" class="cur" aria-current="page">MAIN</a><a href="https://asked.kr/profile/DDPPLLAA?lang=ko" target="_blank" rel="noopener">ASK</a><a href="#prompt">PROMPT</a><a href="#banners">BANNERS</a></nav></div>
+    <div class="head"><div class="shot"><img class="photo" src="assets/photo-main.webp?v=12031522" alt="" width="1170" height="931"><img class="char" src="assets/char-main.webp?v=12031522" alt="" draggable="false" style="left:33.504%;top:19.764%;width:47.863%;--ox:46.3%"></div><nav class="links"><a href="#main" class="cur" aria-current="page">MAIN</a><a href="https://asked.kr/profile/DDPPLLAA?lang=ko" target="_blank" rel="noopener">ASK</a><a href="#prompt">PROMPT</a><a href="#banners">BANNERS</a></nav></div>
       <div class="content rules">
         <p><span class="hl">성인 여성</span><br>성인 여성만 받습니다.</p>
         <p><span class="hl v2">극오픈 | 반이입</span><br><span class="hl v3">1T1D 및 추가 온리 배려 X</span><br>탐라 내 자연발생 온리만 배려해 드리는 편입니다.</p>
@@ -180,7 +180,7 @@
 
   <!-- PROMPT -->
   <section class="page prompt" aria-label="PROMPT">
-    <div class="head"><div class="shot"><img class="photo" src="assets/photo-prompt.webp?v=12021441" alt="" width="1170" height="931" loading="lazy"><img class="char" src="assets/char-prompt.webp?v=12021441" alt="" draggable="false" style="left:24.786%;top:21.912%;width:50.342%;--ox:44.4%"></div><nav class="links"><a href="#main">MAIN</a><a href="https://asked.kr/profile/DDPPLLAA?lang=ko" target="_blank" rel="noopener">ASK</a><a href="#prompt" class="cur" aria-current="page">PROMPT</a><a href="#banners">BANNERS</a></nav></div>
+    <div class="head"><div class="shot"><img class="photo" src="assets/photo-prompt.webp?v=12031522" alt="" width="1170" height="931" loading="lazy"><img class="char" src="assets/char-prompt.webp?v=12031522" alt="" draggable="false" style="left:24.786%;top:21.912%;width:50.342%;--ox:44.4%"></div><nav class="links"><a href="#main">MAIN</a><a href="https://asked.kr/profile/DDPPLLAA?lang=ko" target="_blank" rel="noopener">ASK</a><a href="#prompt" class="cur" aria-current="page">PROMPT</a><a href="#banners">BANNERS</a></nav></div>
       <div class="content list">
         <div class="row"><span class="name">PERSONA</span><button class="copy c" data-k="PERSONA">COPY</button><button class="copy" data-k="PERSONA_UC">UC</button></div>
         <div class="row"><span class="name">VITTORIO</span><button class="copy c" data-k="VITTORIO">COPY</button><button class="copy" data-k="VITTORIO_UC">UC</button></div>
@@ -192,11 +192,11 @@
 
   <!-- BANNERS -->
   <section class="page banners" aria-label="BANNERS">
-    <div class="head"><div class="shot"><img class="photo" src="assets/photo-banners.webp?v=12021441" alt="" width="1170" height="931" loading="lazy"><img class="char" src="assets/char-banners.webp?v=12021441" alt="" draggable="false" style="left:21.197%;top:22.879%;width:57.521%;--ox:55.5%"></div><nav class="links"><a href="#main">MAIN</a><a href="https://asked.kr/profile/DDPPLLAA?lang=ko" target="_blank" rel="noopener">ASK</a><a href="#prompt">PROMPT</a><a href="#banners" class="cur" aria-current="page">BANNERS</a></nav></div>
+    <div class="head"><div class="shot"><img class="photo" src="assets/photo-banners.webp?v=12031522" alt="" width="1170" height="931" loading="lazy"><img class="char" src="assets/char-banners.webp?v=12031522" alt="" draggable="false" style="left:21.197%;top:22.879%;width:57.521%;--ox:55.5%"></div><nav class="links"><a href="#main">MAIN</a><a href="https://asked.kr/profile/DDPPLLAA?lang=ko" target="_blank" rel="noopener">ASK</a><a href="#prompt">PROMPT</a><a href="#banners" class="cur" aria-current="page">BANNERS</a></nav></div>
       <div class="content"><p class="ex">상시교환</p>
       <div class="friends">
         <!-- 배너 추가: 이 아래에 한 줄씩 (두 칸씩 쌓임)
-        <a href="사이트 주소" target="_blank" rel="noopener"><img src="assets/파일.jpg?v=12021441" alt="이름"></a>
+        <a href="사이트 주소" target="_blank" rel="noopener"><img src="assets/파일.jpg?v=12031522" alt="이름"></a>
         잘리는 위치: img에 style="--pos: 50% 20%"  (가로% 세로%),  확대: style="--pos: 30% 40%; --zoom: 1.3"
         -->
         <a href="https://p3e9k.naru.pub/#" target="_blank" rel="noopener"><img src="assets/p3e9k.jpg?v=12021441" alt="빈계정" style="--pos: 50% 5%"></a>
@@ -300,31 +300,86 @@ document.querySelectorAll(".friends a").forEach(a => {
   });
 });
 
-/* ---------- character flutter: limp, floaty, no fixed pivot ----------
-   three loose springs (tilt, sideways drift, bob) with different speeds, so the body
-   lags and overshoots out of step like a paper doll caught in air */
-const S = { r: [0, 0], x: [0, 0], y: [0, 0], k: [0, 0] };          // [value, velocity]
-const K = { r: [.035, .93], x: [.022, .94], y: [.05, .9], k: [.06, .88] };   // [stiffness, damping] — soft & slow
+/* ---------- character: limp, floppy, draggable ----------
+   five loose springs (tilt, drift x, drift y, shear, squash) with different speeds and very little
+   damping, so the body lags and keeps flopping after it is let go, like a rag doll */
+/* ===== 말랑거림 조절하는 곳 =====
+   K 안의 숫자 두 개 = [탄성, 감쇠]
+   - 탄성(앞 숫자): 작을수록 느릿느릿 흐물흐물, 클수록 빠르고 탱탱하게 제자리로 돌아옴 (보통 .01 ~ .08)
+   - 감쇠(뒤 숫자): 1에 가까울수록 오래 출렁거림, 작을수록 금방 멈춤 (보통 .85 ~ .97, 1 이상은 넣지 말 것)
+     r = 기울기(좌우로 갸웃) / x = 좌우 출렁임 / y = 위아래 출렁임 / k = 비틀림 / q = 말랑하게 늘어났다 줄어드는 정도
+   예) 더 오래 말랑거리게: q 뒤 숫자를 .935 → .96
+       더 흐물거리게: r, x 앞 숫자를 반으로 (.018 → .009, .014 → .007)
+   그 밖에 세기 조절 (전부 기본 1, 2면 두 배 / 0.5면 절반):
+   - SQUASH: 늘어나는 양
+   - TAP: 눌렀을 때 튕기는 세기
+   - SCROLL: 스크롤할 때 흔들리는 세기
+   - RELEASE: 드래그를 놓았을 때 말랑하게 출렁이는 세기 */
+const SQUASH = 1, TAP = 1, SCROLL = 1, RELEASE = 1;
+const S = {}, K = { r: [.018, .955], x: [.014, .96], y: [.022, .95], k: [.03, .94], q: [.05, .935] };   // [탄성, 감쇠]
+for (const n in K) S[n] = { v: 0, d: 0, t: 0 };                       // value, velocity, target
 let raf = 0, lastY = scrollY;
-function kick(r, x, y, k) { S.r[1] += r; S.x[1] += x; S.y[1] += y; S.k[1] += k; if (!raf) raf = requestAnimationFrame(tick); }
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function wake() { if (!raf && !still) raf = requestAnimationFrame(tick); }
+function kick(o) { for (const n in o) S[n].d += o[n]; wake(); }
 function tick() {
   let moving = false;
-  for (const n in S) { const v = S[n], [st, dp] = K[n]; v[1] = (v[1] - v[0] * st) * dp; v[0] += v[1]; if (Math.abs(v[0]) > .01 || Math.abs(v[1]) > .01) moving = true; }
+  for (const n in S) {
+    const s = S[n], [st, dp] = (drag && (n === 'x' || n === 'y')) ? [.32, .62] : K[n];   // held: x/y stick close to the finger
+    s.d = (s.d + (s.t - s.v) * st) * dp; s.v += s.d;
+    if (Math.abs(s.v - s.t) > .01 || Math.abs(s.d) > .01) moving = true;
+  }
+  // a little cross-talk makes it floppier: drifting sideways drags the tilt and shear along late
+  S.r.d += S.x.d * .025; S.k.d -= S.x.d * .02; S.q.d += -S.y.d * .06;
+  S.r.v = Math.max(-16, Math.min(16, S.r.v)); S.k.v = Math.max(-11, Math.min(11, S.k.v));   // floppy, never flipped over
   const c = document.querySelector(".page." + site.dataset.page + " .char");
-  if (c) c.style.transform = `translate(${S.x[0].toFixed(2)}%, ${S.y[0].toFixed(2)}%) rotate(${S.r[0].toFixed(2)}deg) skewX(${S.k[0].toFixed(2)}deg)`;
-  raf = moving ? requestAnimationFrame(tick) : 0;
+  if (c) c.style.transform = `translate(${S.x.v.toFixed(2)}%, ${S.y.v.toFixed(2)}%) rotate(${S.r.v.toFixed(2)}deg) skewX(${S.k.v.toFixed(2)}deg) scale(${(1 - S.q.v * SQUASH / 220).toFixed(4)}, ${(1 + S.q.v * SQUASH / 110).toFixed(4)})`;
+  raf = (moving || drag) ? requestAnimationFrame(tick) : 0;
 }
-const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-document.querySelectorAll(".char").forEach(c => c.addEventListener("click", () => {
-  if (still) return;
-  const s = Math.random() < .5 ? -1 : 1;                          // flops a different way each time
-  kick(s * 2.6, -s * 1.1, -2.4, s * 2.2);
-}));
+/* tap: flops a different way each time */
+function flop() { const s = (Math.random() < .5 ? -1 : 1) * TAP; kick({ r: s * 4.2, x: -s * 1.8, y: -3.6 * TAP, k: s * 3.4, q: 7 * TAP }); }
+/* drag: follows the finger with a soft rubber band, leans into the motion, flops when let go */
+let drag = null;
+const band = (d, size) => d / size * 100;                     // follows the finger all the way
+document.querySelectorAll(".char").forEach(c => {
+  c.style.touchAction = "none";
+  c.addEventListener("pointerdown", e => {
+    if (still) return;
+    c.setPointerCapture(e.pointerId);
+    drag = { c, x0: e.clientX, y0: e.clientY, lx: e.clientX, ly: e.clientY, lt: performance.now(), vx: 0, vy: 0, moved: false };
+    wake();
+  });
+  c.addEventListener("pointermove", e => {
+    if (!drag || drag.c !== c) return;
+    const now = performance.now(), dt = Math.max(8, now - drag.lt);
+    drag.vx = drag.vx * .6 + (e.clientX - drag.lx) / dt * 16 * .4; drag.vy = drag.vy * .6 + (e.clientY - drag.ly) / dt * 16 * .4;
+    drag.lx = e.clientX; drag.ly = e.clientY; drag.lt = now;
+    const dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+    if (Math.hypot(dx, dy) > 6) drag.moved = true;
+    const w = c.offsetWidth, h = c.offsetHeight;
+    S.x.t = band(dx, w); S.y.t = band(dy, h);
+    S.r.t = Math.max(-14, Math.min(14, drag.vx * 1.1 + S.x.t * .25));   // leans the way it is being pulled
+    S.k.t = Math.max(-10, Math.min(10, -drag.vx * .8));
+    S.q.t = Math.max(-10, Math.min(10, drag.vy * .9 + Math.abs(S.y.t) * .08 - Math.abs(S.x.t) * .06));
+    wake();
+  });
+  const end = () => {
+    if (!drag || drag.c !== c) return;
+    const d = drag; drag = null;
+    for (const n in S) S[n].t = 0;
+    if (!d.moved) { flop(); return; }
+    // let go: springs back home, and the stretch it built up is released as a jelly wobble
+    const dist = Math.hypot(S.x.v, S.y.v);
+    kick({ r: Math.max(-3, Math.min(3, d.vx * .15)) * RELEASE, q: Math.min(12, 3 + dist * .15) * RELEASE });
+  };
+  c.addEventListener("pointerup", end); c.addEventListener("pointercancel", end);
+});
+/* scroll: drifts against the scroll and keeps swaying a while */
 addEventListener("scroll", () => {
   const d = scrollY - lastY; lastY = scrollY;
   if (still || !d) return;
-  const f = Math.max(-1, Math.min(1, d / 40));
-  kick(f * .5, 0, f * .6, -f * .5);                               // drifts against the scroll, a little
+  const f = Math.max(-1, Math.min(1, d / 30)) * SCROLL;
+  kick({ r: f * .9, x: -f * .25, y: f * 1.1, k: -f * .8, q: -f * 1.2 });
 }, { passive: true });
 
 show();
