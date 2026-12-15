@@ -14,20 +14,21 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://dpla6274.github.io/bio/assets/og.jpg">
 <meta name="theme-color" content="#1d1c1b">
-<link rel="preload" href="assets/mono-kr.woff?v=12031522" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/mono-kr.woff?v=12150955" as="font" type="font/woff" crossorigin>
 <style>
-  @font-face { font-family: "MonoKR"; src: url("assets/mono-kr.woff?v=12031522") format("woff"); font-display: swap; }
-  @font-face { font-family: "Cormorant SBI"; src: url("assets/cormorant-sbi.woff?v=12031522") format("woff"); font-weight: 600; font-style: italic; font-display: swap; }
+  @font-face { font-family: "MonoSym"; src: url("assets/mono-sym.woff?v=12150955") format("woff"); font-display: swap; }
+  @font-face { font-family: "MonoKR"; src: url("assets/mono-kr.woff?v=12150955") format("woff"); font-display: swap; }
+  @font-face { font-family: "Cormorant SBI"; src: url("assets/cormorant-sbi.woff?v=12150955") format("woff"); font-weight: 600; font-style: italic; font-display: swap; }
 
   :root {
     --row: 40px; --links-h: calc(var(--row) * 3); --tb: 0px; --links-b: calc(max(14px, env(safe-area-inset-bottom)) + var(--tb));
     --u: calc(min(100vw, 480px) / 1170);        /* 1 design px of the 1170-wide drafts */
     --ink: #1a1919; --dim: #8c887f; --light: #ece8dd;
-    --paper: #ece8dd url("assets/paper.png?v=12031522");
+    --paper: #ece8dd url("assets/paper.png?v=12150955");
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { background: #ece8dd; scrollbar-gutter: stable; }   /* browser bars take their colour from here */   /* MAIN scrolls (post-it), others don't: keep the column from jumping sideways */
-  body { background: transparent; color: var(--ink); font-family: "MonoKR", "Noto Sans Mono CJK KR", ui-monospace, monospace;
+  body { background: transparent; color: var(--ink); font-family: "MonoKR", "MonoSym", "Noto Sans Mono CJK KR", ui-monospace, monospace;
          -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
   a, button { color: inherit; font: inherit; text-decoration: none; background: none; border: 0; cursor: pointer; }
 
@@ -75,10 +76,10 @@
   .hl { position: relative; z-index: 0; white-space: nowrap; }
   .hl::before {
     content: ""; position: absolute; z-index: -1; left: -.3em; right: -.35em; top: .12em; bottom: .02em;
-    background: url("assets/hl1.png?v=12031522") center / 100% 100% no-repeat; opacity: .9;
+    background: url("assets/hl1.png?v=12150955") center / 100% 100% no-repeat; opacity: .9;
   }
-  .hl.v2::before { background-image: url("assets/hl2.png?v=12031522"); }
-  .hl.v3::before { background-image: url("assets/hl3.png?v=12031522"); }
+  .hl.v2::before { background-image: url("assets/hl2.png?v=12150955"); }
+  .hl.v3::before { background-image: url("assets/hl3.png?v=12150955"); }
 
   /* menu: all four, same place on every page, right under the photo */
   .links { display: flex; justify-content: space-between; padding: 0 calc(90 * var(--u)); background: var(--paper); }
@@ -89,7 +90,7 @@
   .pair { display: flex; justify-content: center; padding: 34vh 0 140px; }
   .postit {
     position: relative; width: calc(640 * var(--u)); aspect-ratio: 946 / 1048;
-    background: url("assets/postit.webp?v=12031522") center / 100% 100% no-repeat; transform: rotate(2deg);
+    background: url("assets/postit.webp?v=12150955") center / 100% 100% no-repeat; transform: rotate(2deg);
   }
   .postit span { position: absolute; left: 0; right: 0; top: 60%; transform: translateY(-50%); text-align: center; white-space: nowrap; transition: opacity .25s ease; }
   .postit .kao { font-size: max(calc(34 * var(--u)), 12px); color: #302c28; }
@@ -105,9 +106,9 @@
   .row .copy.c { margin-right: calc(4.6em - 14px); }   /* room for both full-length highlights side by side */
   .row .copy { position: relative; z-index: 0; }
   .row .copy::before { content: ""; position: absolute; z-index: -1; left: calc(50% + 7px); width: 5.4em; transform: translateX(-50%); top: 10px; bottom: 8px;   /* same length for COPY and UC, centred on the text (button has 14px tap padding on the left) */
-    background: url("assets/hl2.png?v=12031522") center / 100% 100% no-repeat;
+    background: url("assets/hl2.png?v=12150955") center / 100% 100% no-repeat;
     clip-path: inset(0 100% 0 0); transition: clip-path .5s cubic-bezier(.3, .6, .4, 1); }
-  .row .copy:not(.c)::before { width: 3.4em; background-image: url("assets/hl3.png?v=12031522"); }
+  .row .copy:not(.c)::before { width: 3.4em; background-image: url("assets/hl3.png?v=12150955"); }
   .row .copy.on::before { clip-path: inset(0 0 0 0); }
   .row .copy.on { -webkit-text-stroke: .025em currentColor; }
 
@@ -158,13 +159,14 @@
     <button class="next" aria-label="10초 앞으로"><svg viewBox="0 0 24 24"><path d="M3 3l14 9-14 9z"/><rect x="18" y="3" width="3" height="18"/></svg></button>
     <div class="track" id="track"><div class="fill" id="fill"></div><div class="knob" id="knob"></div></div>
   </div>
-  <audio id="audio" src="assets/audio/track.mp3?v=12031522" preload="none"></audio>
+  <audio id="audio" src="assets/audio/track.mp3?v=12150955" preload="none"></audio>
 
   <!-- MAIN -->
   <section class="page main" aria-label="MAIN">
-    <div class="head"><div class="shot"><img class="photo" src="assets/photo-main.webp?v=12031522" alt="" width="1170" height="931"><img class="char" src="assets/char-main.webp?v=12031522" alt="" draggable="false" style="left:33.504%;top:19.764%;width:47.863%;--ox:46.3%"></div><nav class="links"><a href="#main" class="cur" aria-current="page">MAIN</a><a href="https://asked.kr/profile/DDPPLLAA?lang=ko" target="_blank" rel="noopener">ASK</a><a href="#prompt">PROMPT</a><a href="#banners">BANNERS</a></nav></div>
+    <div class="head"><div class="shot"><img class="photo" src="assets/photo-main.webp?v=12150955" alt="" width="1170" height="931"><img class="char" src="assets/char-main.webp?v=12150955" alt="" draggable="false" style="left:33.504%;top:19.764%;width:47.863%;--ox:46.3%"></div><nav class="links"><a href="#main" class="cur" aria-current="page">MAIN</a><a href="https://asked.kr/profile/DDPPLLAA?lang=ko" target="_blank" rel="noopener">ASK</a><a href="#prompt">PROMPT</a><a href="#banners">BANNERS</a></nav></div>
       <div class="content rules">
-        <p><span class="hl">성인 여성</span><br>성인 여성만 받습니다.</p><p><span class="hl">이유 없으면 플텍 안 풉니다.</span><br>제가 먼저 트친소 여는 일이 잘 없습니다. 트친 원하시면 선팔+디엠 주세요 언제나 환영 (՞ ̳・ᴗ・ ̳՞)</p>
+        <p><span class="hl">성인 여성</span><br>성인 여성만 받습니다.</p>
+        <p><span class="hl v3">이유 없으면 플텍 안 풉니다.</span><br>제가 먼저 트친소 여는 일이 잘 없습니다. 트친 원하시면 선팔+디엠 주세요 언제나 환영 (՞ ̳・ᴗ・ ̳՞)</p>
         <p><span class="hl v2">극오픈 | 반이입</span><br><span class="hl v3">1T1D 및 추가 온리 배려 X</span><br>탐라 내 자연발생 온리만 배려해 드리는 편입니다.</p>
         <p>로그, 짤뽑 + 기타<br>케이브덕, 티팟, 유니챗 (+마리나라)<br>고정 페르소나 하나만 사용합니다.</p>
         <p><span class="hl v2">근친 등 비윤리적 소재 언급 O</span><br>스캇 제외 NG 없습니다.</p>
@@ -180,7 +182,7 @@
 
   <!-- PROMPT -->
   <section class="page prompt" aria-label="PROMPT">
-    <div class="head"><div class="shot"><img class="photo" src="assets/photo-prompt.webp?v=12031522" alt="" width="1170" height="931" loading="lazy"><img class="char" src="assets/char-prompt.webp?v=12031522" alt="" draggable="false" style="left:24.786%;top:21.912%;width:50.342%;--ox:44.4%"></div><nav class="links"><a href="#main">MAIN</a><a href="https://asked.kr/profile/DDPPLLAA?lang=ko" target="_blank" rel="noopener">ASK</a><a href="#prompt" class="cur" aria-current="page">PROMPT</a><a href="#banners">BANNERS</a></nav></div>
+    <div class="head"><div class="shot"><img class="photo" src="assets/photo-prompt.webp?v=12150955" alt="" width="1170" height="931" loading="lazy"><img class="char" src="assets/char-prompt.webp?v=12150955" alt="" draggable="false" style="left:24.786%;top:21.912%;width:50.342%;--ox:44.4%"></div><nav class="links"><a href="#main">MAIN</a><a href="https://asked.kr/profile/DDPPLLAA?lang=ko" target="_blank" rel="noopener">ASK</a><a href="#prompt" class="cur" aria-current="page">PROMPT</a><a href="#banners">BANNERS</a></nav></div>
       <div class="content list">
         <div class="row"><span class="name">PERSONA</span><button class="copy c" data-k="PERSONA">COPY</button><button class="copy" data-k="PERSONA_UC">UC</button></div>
         <div class="row"><span class="name">VITTORIO</span><button class="copy c" data-k="VITTORIO">COPY</button><button class="copy" data-k="VITTORIO_UC">UC</button></div>
@@ -192,11 +194,11 @@
 
   <!-- BANNERS -->
   <section class="page banners" aria-label="BANNERS">
-    <div class="head"><div class="shot"><img class="photo" src="assets/photo-banners.webp?v=12031522" alt="" width="1170" height="931" loading="lazy"><img class="char" src="assets/char-banners.webp?v=12031522" alt="" draggable="false" style="left:21.197%;top:22.879%;width:57.521%;--ox:55.5%"></div><nav class="links"><a href="#main">MAIN</a><a href="https://asked.kr/profile/DDPPLLAA?lang=ko" target="_blank" rel="noopener">ASK</a><a href="#prompt">PROMPT</a><a href="#banners" class="cur" aria-current="page">BANNERS</a></nav></div>
+    <div class="head"><div class="shot"><img class="photo" src="assets/photo-banners.webp?v=12150955" alt="" width="1170" height="931" loading="lazy"><img class="char" src="assets/char-banners.webp?v=12150955" alt="" draggable="false" style="left:21.197%;top:22.879%;width:57.521%;--ox:55.5%"></div><nav class="links"><a href="#main">MAIN</a><a href="https://asked.kr/profile/DDPPLLAA?lang=ko" target="_blank" rel="noopener">ASK</a><a href="#prompt">PROMPT</a><a href="#banners" class="cur" aria-current="page">BANNERS</a></nav></div>
       <div class="content"><p class="ex">상시교환</p>
       <div class="friends">
         <!-- 배너 추가: 이 아래에 한 줄씩 (두 칸씩 쌓임)
-        <a href="사이트 주소" target="_blank" rel="noopener"><img src="assets/파일.jpg?v=12031522" alt="이름"></a>
+        <a href="사이트 주소" target="_blank" rel="noopener"><img src="assets/파일.jpg?v=12150955" alt="이름"></a>
         잘리는 위치: img에 style="--pos: 50% 20%"  (가로% 세로%),  확대: style="--pos: 30% 40%; --zoom: 1.3"
         -->
         <a href="https://p3e9k.naru.pub/#" target="_blank" rel="noopener"><img src="assets/p3e9k.jpg?v=12021441" alt="빈계정" style="--pos: 50% 5%"></a>
@@ -315,8 +317,8 @@ document.querySelectorAll(".friends a").forEach(a => {
    - TAP: 눌렀을 때 튕기는 세기
    - SCROLL: 스크롤할 때 흔들리는 세기
    - RELEASE: 드래그를 놓았을 때 말랑하게 출렁이는 세기 */
-const SQUASH = 1, TAP = 0.7, SCROLL = 1, RELEASE = 1;
-const S = {}, K = { r: [.011, .955], x: [.014, .96], y: [.022, .95], k: [.03, .90], q: [.05, .90] };   // [탄성, 감쇠]
+const SQUASH = 1, TAP = 1, SCROLL = 1, RELEASE = 1;
+const S = {}, K = { r: [.018, .955], x: [.014, .96], y: [.022, .95], k: [.03, .94], q: [.05, .935] };   // [탄성, 감쇠]
 for (const n in K) S[n] = { v: 0, d: 0, t: 0 };                       // value, velocity, target
 let raf = 0, lastY = scrollY;
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
