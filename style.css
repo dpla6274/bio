@@ -355,3 +355,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (min-width:900px){
   #p-prompt{justify-content:center;padding-top:60px;padding-bottom:60px}
 }
+
+/* ================= 10차: 휴대폰 PROMPT — 엘자 이름이 CD에 가리지 않게 ================= */
+@media (max-width:899px){
+  #p-prompt{padding-top:84px;padding-bottom:130px}
+  .strips .ph{height:calc((100vh - 84px - 200px) / 2);height:calc((100dvh - 84px - 200px) / 2);margin-bottom:10px}
+  #promptlabel{margin-top:8px}
+}
