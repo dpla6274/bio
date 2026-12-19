@@ -345,3 +345,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   #p-main .pair{margin:0}
 }
 #p-prompt #personas{width:100%;flex:none}
+
+/* ================= 9차 ================= */
+/* PC MAIN: 캐릭터를 오른쪽 동그라미 자리(오른쪽 절반 가운데, 위아래 가운데)로 */
+@media (min-width:1200px){
+  #p-main .snap2{left:71%}
+}
+/* PC PROMPT: 사진+글 묶음을 위아래 가운데로 */
+@media (min-width:900px){
+  #p-prompt{justify-content:center;padding-top:60px;padding-bottom:60px}
+}
