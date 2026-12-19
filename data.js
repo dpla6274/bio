@@ -42,10 +42,14 @@ const SITE = {
     {
       name: "MARIA",
       strip: "",            // 좁은 띠에 보일 사진 (예: "assets/maria-strip.jpg")
-      photo: "",            // 펼친 띠·상세 페이지 사진 832×1216 (예: "assets/maria.jpg")
-      prompt: ``,
+      photo: "assets/maria standing.jpg",            // 펼친 띠·상세 페이지 사진 832×1216 (예: "assets/maria.jpg")
+      prompt: `1 girl,  ::adult, aged up::, mature female, skinny, slender, perfect face, perfect anatomy, pale skin, narrow face, black hair, long hair, 2::straight hair::, 2::blunt bangs::, 2::bangs::, black eyes, tareme, downturned eyes, 2::dead eyes::, thick eyebrows, straight eyebrows, narrow face, small breasts, 0.8::flat breasts::, -1.4::forehead::, `,
       characters: [
-        { name: "VITTORIO", strip: "", photo: "", prompt: ``, assets: "" },
+        { name: "VITTORIO", strip: "", photo: "assets/vittorio standing.jpg", prompt: `1 boy, 2::adult, aged up::, mature male, muscular, 0.2::wide shoulders::, handsome, perfect face, perfect anatomy, black hair, short hair, hair slicked back, slicked back bangs, violet eyes, narrow eyes, 2::thin eyebrows::, a scar on mouth, ::tall::, emotionless, expressionless, 0.1::tan::, 
+
+-2::thick eyebrows, curly hair, long hair::, -0.8::jitome, tsurime, long chin::, -0.5::fluffy hair::, -1::wide forehead::, 
+
+suit jacket, necktie, suit vest, jacket, suit pants, dress shoes,`, assets: "https://caveduck.io/ko/share/characters/4dd9205a-b982-496f-9597-72c5ddfc8b49?rc=1qQMZ53X9o&_share_hash=" },
         { name: "LORENZO",  strip: "", photo: "", prompt: ``, assets: "" },
         { name: "NACHO",    strip: "", photo: "", prompt: ``, assets: "" },
       ],
