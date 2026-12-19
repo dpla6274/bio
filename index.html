@@ -4,387 +4,80 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>dpla</title>
-<meta name="description" content="dpla">
-<meta property="og:title" content="dpla">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://dpla6274.github.io/bio/">
-<meta property="og:image" content="https://dpla6274.github.io/bio/assets/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://dpla6274.github.io/bio/assets/og.jpg">
-<meta name="theme-color" content="#1d1c1b">
-<link rel="preload" href="assets/mono-kr.woff?v=12150955" as="font" type="font/woff" crossorigin>
-<style>
-  @font-face { font-family: "MonoSym"; src: url("assets/mono-sym.woff?v=12150955") format("woff"); font-display: swap; }
-  @font-face { font-family: "MonoKR"; src: url("assets/mono-kr.woff?v=12150955") format("woff"); font-display: swap; }
-  @font-face { font-family: "Cormorant SBI"; src: url("assets/cormorant-sbi.woff?v=12150955") format("woff"); font-weight: 600; font-style: italic; font-display: swap; }
-
-  :root {
-    --row: 40px; --links-h: calc(var(--row) * 3); --tb: 0px; --links-b: calc(max(14px, env(safe-area-inset-bottom)) + var(--tb));
-    --u: calc(min(100vw, 480px) / 1170);        /* 1 design px of the 1170-wide drafts */
-    --ink: #1a1919; --dim: #8c887f; --light: #ece8dd;
-    --paper: #ece8dd url("assets/paper.png?v=12150955");
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { background: #ece8dd; scrollbar-gutter: stable; }   /* browser bars take their colour from here */   /* MAIN scrolls (post-it), others don't: keep the column from jumping sideways */
-  body { background: transparent; color: var(--ink); font-family: "MonoKR", "MonoSym", "Noto Sans Mono CJK KR", ui-monospace, monospace;
-         -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
-  a, button { color: inherit; font: inherit; text-decoration: none; background: none; border: 0; cursor: pointer; }
-
-  .site { position: relative; width: min(100vw, 480px); margin: 0 auto; background: var(--paper); min-height: 100vh; min-height: 100dvh; overflow-x: clip; }
-  .site::before { content: ""; position: absolute; left: 0; right: 0; top: -100vh; height: 100vh; background: #1d1c1b; }   /* dark only above the page (pull-down bounce) */   /* clip, not hidden: hidden would break the sticky header */
-
-  /* ---------- pages ---------- */
-  .page { display: none; }
-  .site[data-page="main"] .page.main, .site[data-page="prompt"] .page.prompt, .site[data-page="banners"] .page.banners { display: block; }
-  /* header (photo + menu) stays put; only what's below it scrolls */
-  .head { position: sticky; top: 0; z-index: 3; background: #1d1c1b; }
-  .head::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 4px; background: var(--paper); }   /* covers the seam iOS draws under a pinned header */
-  .shot { overflow: hidden; }                          /* photo always shown whole, scaled to the screen width */
-  .photo { display: block; width: 100%; height: auto; }
-
-
-  /* character is its own layer over the photo so it can wobble */
-  .shot { position: relative; }
-  .char { position: absolute; display: block; height: auto; cursor: pointer; -webkit-user-drag: none; user-select: none;
-          transform-origin: 50% 45%; will-change: transform; -webkit-tap-highlight-color: transparent; }
-  
-  @keyframes shake {
-    0% { transform: rotate(0) } 15% { transform: rotate(-7deg) } 30% { transform: rotate(6deg) } 45% { transform: rotate(-4deg) }
-    60% { transform: rotate(3deg) } 75% { transform: rotate(-1.5deg) } 100% { transform: rotate(0) } }
-  @media (prefers-reduced-motion: reduce) { .char.shake { animation: none; } }
-
-  /* ---------- playlist (sits on the black top of every photo, below the phone's status bar) ---------- */
-  .player {
-    position: absolute; z-index: 6; left: calc(90 * var(--u)); right: calc(90 * var(--u));
-    top: calc(env(safe-area-inset-top) + 16px);   /* right under the browser's address bar */
-    display: flex; align-items: center; gap: calc(38 * var(--u)); color: var(--light);
-  }
-  .player button { display: grid; place-items: center; width: max(calc(54 * var(--u)), 28px); height: max(calc(54 * var(--u)), 28px); margin: -6px; }
-  .player svg { width: max(calc(34 * var(--u)), 13px); height: max(calc(34 * var(--u)), 13px); fill: currentColor; }
-  .player .play svg { width: max(calc(40 * var(--u)), 15px); height: max(calc(40 * var(--u)), 15px); }
-  .player .pause { display: none; } .player.on .pause { display: block; } .player.on .tri { display: none; }
-  .track { position: relative; flex: 1; height: 28px; cursor: pointer; touch-action: none; }
-  .track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgb(236 232 221 / .35); }
-  .fill { position: absolute; left: 0; top: 50%; height: 2px; margin-top: -.5px; background: var(--light); width: 0; }
-  .knob { position: absolute; top: 50%; width: 9px; height: 9px; margin: -4px 0 0 -4.5px; border-radius: 50%; background: var(--light); left: 0; }
-
-  /* ---------- MAIN ---------- */
-  .rules { padding-top: 8px; padding-left: calc(90 * var(--u)); padding-right: calc(90 * var(--u)); font-size: max(calc(30 * var(--u)), 12.5px); line-height: 1.66; }
-  .rules p + p { margin-top: .9em; }
-  .hl { position: relative; z-index: 0; white-space: nowrap; }
-  .hl::before {
-    content: ""; position: absolute; z-index: -1; left: -.3em; right: -.35em; top: .12em; bottom: .02em;
-    background: url("assets/hl1.png?v=12150955") center / 100% 100% no-repeat; opacity: .9;
-  }
-  .hl.v2::before { background-image: url("assets/hl2.png?v=12150955"); }
-  .hl.v3::before { background-image: url("assets/hl3.png?v=12150955"); }
-
-  /* menu: all four, same place on every page, right under the photo */
-  .links { display: flex; justify-content: space-between; padding: 0 calc(90 * var(--u)); background: var(--paper); }
-  .links a { display: flex; align-items: center; height: 48px; font-size: max(calc(34 * var(--u)), 13.5px); line-height: 1; letter-spacing: .02em; position: relative; }
-  .links a.cur::after { content: ""; position: absolute; left: 0; right: 0; bottom: 13px; height: 1.5px; background: currentColor; }
-
-  /* ---------- PAIR post-it, only after scrolling past the first screen of MAIN ---------- */
-  .pair { display: flex; justify-content: center; padding: 34vh 0 140px; }
-  .postit {
-    position: relative; width: calc(640 * var(--u)); aspect-ratio: 946 / 1048;
-    background: url("assets/postit.webp?v=12150955") center / 100% 100% no-repeat; transform: rotate(2deg);
-  }
-  .postit span { position: absolute; left: 0; right: 0; top: 60%; transform: translateY(-50%); text-align: center; white-space: nowrap; transition: opacity .25s ease; }
-  .postit .kao { font-size: max(calc(34 * var(--u)), 12px); color: #302c28; }
-  .postit .pop { font-family: "Cormorant SBI", Georgia, serif; font-style: italic; font-weight: 600; font-size: calc(54 * var(--u)); color: #2d2346; opacity: 0; margin-top: -.2em; }
-  .postit.revealed .kao { opacity: 0; } .postit.revealed .pop { opacity: 1; }
-  @media (hover: hover) { .postit:hover .kao { opacity: 0; } .postit:hover .pop { opacity: 1; } }
-
-  /* ---------- PROMPT ---------- */
-  .list { padding-top: 0; padding-left: calc(90 * var(--u)); padding-right: calc(90 * var(--u)); }
-  .row { display: flex; align-items: center; min-height: 44px; }
-  .row .name { flex: 1; font-size: max(calc(36 * var(--u)), 14px); }
-  .row .copy { font-size: max(calc(30 * var(--u)), 12.5px); padding: 12px 0 12px 14px; transition: opacity .2s; }
-  .row .copy.c { margin-right: calc(4.6em - 14px); }   /* room for both full-length highlights side by side */
-  .row .copy { position: relative; z-index: 0; }
-  .row .copy::before { content: ""; position: absolute; z-index: -1; left: calc(50% + 7px); width: 5.4em; transform: translateX(-50%); top: 10px; bottom: 8px;   /* same length for COPY and UC, centred on the text (button has 14px tap padding on the left) */
-    background: url("assets/hl2.png?v=12150955") center / 100% 100% no-repeat;
-    clip-path: inset(0 100% 0 0); transition: clip-path .5s cubic-bezier(.3, .6, .4, 1); }
-  .row .copy:not(.c)::before { width: 3.4em; background-image: url("assets/hl3.png?v=12150955"); }
-  .row .copy.on::before { clip-path: inset(0 0 0 0); }
-  .row .copy.on { -webkit-text-stroke: .025em currentColor; }
-
-
-  /* ---------- BANNERS ---------- */
-  .ex { padding: 10px calc(90 * var(--u)) 0; font-size: max(calc(30 * var(--u)), 12.5px); }
-  .friends { display: grid; grid-template-columns: 1fr 1fr; gap: calc(30 * var(--u)); padding: calc(36 * var(--u)) calc(90 * var(--u)) 0; }
-  .friends a { position: relative; display: block; aspect-ratio: 200 / 70; overflow: hidden; border-radius: calc(14 * var(--u)); }
-  .friends img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: var(--pos, 50% 50%);
-                 transform: scale(var(--zoom, 1)); transform-origin: var(--pos, 50% 50%); }
-  .friends a::after { content: attr(data-name); position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-                      background: rgb(0 0 0 / .45); color: #fff; font-size: max(calc(28 * var(--u)), 11px); opacity: 0; transition: opacity .2s; }
-  .friends a.on::after { opacity: 1; }
-  @media (hover: hover) { .friends a:hover::after { opacity: 1; } }
-
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-
-  /* ================= PC: photo column on the left, page on the right ================= */
-  @media (min-width: 900px) and (min-height: 520px) {
-    :root { --col: min(50vw, calc(100vh * 1170 / 931)); --u: calc(480px / 1170); }
-    html, body { background: #ece8dd; }
-    .site { width: 100%; max-width: none; min-height: 100vh; }
-    .site::before { display: none; }
-    .head { position: fixed; left: 0; top: 0; bottom: 0; width: var(--col); background: #1d1c1b; z-index: 3; }
-    .head::after { display: none; }
-    .shot { position: absolute; left: 0; right: 0; bottom: 0; }
-    .player { left: 40px; right: 40px; top: 32px; gap: 18px; }
-    .player button { width: 32px; height: 32px; } .player svg { width: 14px; height: 14px; } .player .play svg { width: 17px; height: 17px; }
-    .links { position: fixed; left: var(--col); right: 0; top: 0; height: 96px; align-items: center; justify-content: flex-start; gap: 44px;
-             padding: 0 72px; background: transparent; }
-    .links a { font-size: 16px; height: 40px; }
-    .links a.cur::after { bottom: 8px; }
-    .page > :not(.head) { margin-left: var(--col); }
-    .content, .rules, .list, .ex { max-width: 620px; }
-    .rules { padding: 140px 72px 80px; font-size: 17px; line-height: 1.8; min-height: 100vh; }   /* post-it only after scrolling */
-    .list { padding: 130px 72px 0; } .row { min-height: 60px; } .row .name { font-size: 18px; } .row .copy { font-size: 15px; } .row .copy.c { margin-right: calc(4.6em - 14px); }
-    .ex { padding: 140px 72px 0; font-size: 17px; } .friends { max-width: 600px; padding: 22px 72px 0; gap: 18px; } .friends a { border-radius: 10px; }
-    .pair { padding: 40px 0 160px; justify-content: flex-start; padding-left: 120px; } .postit { width: 280px; } .postit .kao { font-size: 14px; } .postit .pop { font-size: 24px; }
-  }
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@700&family=Nanum+Gothic+Coding&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="site" data-page="main">
 
-  <div class="player" id="player">
-    <button class="prev" aria-label="10초 뒤로"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="3" height="18"/><path d="M21 3 7 12l14 9z"/></svg></button>
-    <button class="play" aria-label="재생"><svg class="tri" viewBox="0 0 24 24"><path d="M5 2l17 10L5 22z"/></svg><svg class="pause" viewBox="0 0 24 24"><rect x="4" y="2" width="5" height="20"/><rect x="15" y="2" width="5" height="20"/></svg></button>
-    <button class="next" aria-label="10초 앞으로"><svg viewBox="0 0 24 24"><path d="M3 3l14 9-14 9z"/><rect x="18" y="3" width="3" height="18"/></svg></button>
-    <div class="track" id="track"><div class="fill" id="fill"></div><div class="knob" id="knob"></div></div>
-  </div>
-  <audio id="audio" src="assets/audio/track.mp3?v=12150955" preload="none"></audio>
+<div id="bgwrap" aria-hidden="true"><img id="bg" alt=""></div>
+<div class="grain" aria-hidden="true"></div>
 
-  <!-- MAIN -->
-  <section class="page main" aria-label="MAIN">
-    <div class="head"><div class="shot"><img class="photo" src="assets/photo-main.webp?v=12150955" alt="" width="1170" height="931"><img class="char" src="assets/char-main.webp?v=12150955" alt="" draggable="false" style="left:33.504%;top:19.764%;width:47.863%;--ox:46.3%"></div><nav class="links"><a href="#main" class="cur" aria-current="page">MAIN</a><a href="https://asked.kr/profile/DDPPLLAA?lang=ko" target="_blank" rel="noopener">ASK</a><a href="#prompt">PROMPT</a><a href="#banners">BANNERS</a></nav></div>
-      <div class="content rules">
-        <p><span class="hl">성인 여성</span><br>성인 여성만 받습니다.</p>
-        <p><span class="hl v3">이유 없으면 플텍 안 풉니다.</span><br>제가 먼저 트친소 여는 일이 잘 없습니다.<br>트친 원하시면 선팔+디엠 주세요 언제나 환영<br>(՞ ̳・ᴗ・ ̳՞)</p>
-        <p><span class="hl v2">극오픈 | 반이입</span><br><span class="hl v3">1T1D 및 추가 온리 배려 X</span><br>탐라 내 자연발생 온리만 배려해 드리는 편입니다.</p>
-        <p>로그, 짤뽑 + 기타<br>케이브덕, 티팟, 유니챗 (+마리나라)<br>고정 페르소나 하나만 사용합니다.</p>
-        <p><span class="hl v2">근친 등 비윤리적 소재 언급 O</span><br>스캇 제외 NG 없습니다.</p>
-        <p>FUB FREE, 재연결 O</p>
+<header id="top">
+  <a id="handle" target="_blank" rel="noopener"></a>
+  <nav id="dots" aria-label="페이지"></nav>
+</header>
+
+<main id="pager">
+  <section class="page" id="p-main" data-label="MAIN">
+    <div class="mwrap">
+      <div class="inner">
+        <div id="maintext"></div>
+        <a id="ask" class="pill" target="_blank" rel="noopener">ASK</a>
       </div>
-    <div class="pair">
-      <button class="postit" id="postit" aria-label="9/22. Assignment begins.">
-        <span class="kao">(*´∀`*)♬ ♥ φ(・ω・｀)</span>
-        <span class="pop">9/22. Assignment begins.</span>
-      </button>
+      <div class="snap2">
+        <a id="pair" class="pair"><span class="float"><img alt=""></span><span class="bub"></span></a>
+      </div>
     </div>
   </section>
 
-  <!-- PROMPT -->
-  <section class="page prompt" aria-label="PROMPT">
-    <div class="head"><div class="shot"><img class="photo" src="assets/photo-prompt.webp?v=12150955" alt="" width="1170" height="931" loading="lazy"><img class="char" src="assets/char-prompt.webp?v=12150955" alt="" draggable="false" style="left:24.786%;top:21.912%;width:50.342%;--ox:44.4%"></div><nav class="links"><a href="#main">MAIN</a><a href="https://asked.kr/profile/DDPPLLAA?lang=ko" target="_blank" rel="noopener">ASK</a><a href="#prompt" class="cur" aria-current="page">PROMPT</a><a href="#banners">BANNERS</a></nav></div>
-      <div class="content list">
-        <div class="row"><span class="name">PERSONA</span><button class="copy c" data-k="PERSONA">COPY</button><button class="copy" data-k="PERSONA_UC">UC</button></div>
-        <div class="row"><span class="name">VITTORIO</span><button class="copy c" data-k="VITTORIO">COPY</button><button class="copy" data-k="VITTORIO_UC">UC</button></div>
-        <div class="row"><span class="name">LORENZO</span><button class="copy c" data-k="LORENZO">COPY</button><button class="copy" data-k="LORENZO_UC">UC</button></div>
-        <div class="row"><span class="name">NACHO</span><button class="copy c" data-k="NACHO">COPY</button><button class="copy" data-k="NACHO_UC">UC</button></div>
-      </div>
-    <p class="sr" aria-live="polite" id="status"></p>
+  <section class="page" id="p-prompt" data-label="PROMPT">
+    <div id="personas" class="strips"></div>
   </section>
 
-  <!-- BANNERS -->
-  <section class="page banners" aria-label="BANNERS">
-    <div class="head"><div class="shot"><img class="photo" src="assets/photo-banners.webp?v=12150955" alt="" width="1170" height="931" loading="lazy"><img class="char" src="assets/char-banners.webp?v=12150955" alt="" draggable="false" style="left:21.197%;top:22.879%;width:57.521%;--ox:55.5%"></div><nav class="links"><a href="#main">MAIN</a><a href="https://asked.kr/profile/DDPPLLAA?lang=ko" target="_blank" rel="noopener">ASK</a><a href="#prompt">PROMPT</a><a href="#banners" class="cur" aria-current="page">BANNERS</a></nav></div>
-      <div class="content"><p class="ex">상시교환</p>
-      <div class="friends">
-        <!-- 배너 추가: 이 아래에 한 줄씩 (두 칸씩 쌓임)
-        <a href="사이트 주소" target="_blank" rel="noopener"><img src="assets/파일.jpg?v=12150955" alt="이름"></a>
-        잘리는 위치: img에 style="--pos: 50% 20%"  (가로% 세로%),  확대: style="--pos: 30% 40%; --zoom: 1.3"
-        -->
-        <a href="https://p3e9k.naru.pub/#" target="_blank" rel="noopener"><img src="assets/p3e9k.jpg?v=12021441" alt="빈계정" style="--pos: 50% 5%"></a>
-        <a href="https://hearttoteal.lovable.app/" target="_blank" rel="noopener"><img src="assets/teal.jpg?v=12021441" alt="틸하트" style="--pos: 50% 40%"></a>
-        <a href="https://palely.me/@somed4y/" target="_blank" rel="noopener"><img src="https://lwudusogucvuiwglulzh.supabase.co/storage/v1/object/public/images/sites/fa060429-6f78-4da3-a2de-e12a84c5a968/sitebn_1792158424371.jpg" alt="Secret Lucky Charm"></a>
-        <a href="https://luvinfo.me/90s" target="_blank" rel="noopener"><img src="assets/sseyo.jpg?v=12021441" alt="쎄요" style="--pos: 50% 50%"></a>
-      </div></div>
+  <section class="page" id="p-banners" data-label="BANNERS">
+    <div class="inner wide">
+      <div id="bannerlabel" class="label"></div>
+    </div>
+    <div id="banners"></div>
   </section>
+</main>
 
+<!-- PROMPT 안쪽 페이지 (페르소나 / 캐릭터 상세) -->
+<div id="ov-group" class="ov" aria-hidden="true">
+  <button class="back" aria-label="뒤로">&lt;</button>
+  <div class="gm"></div>
+  <div class="gc"></div>
 </div>
-<script>
-const P = {
-PERSONA: `1 girl,  ::adult, aged up::, mature female, skinny, perfect face, perfect anatomy, long hair, ::straight hair::, 2::blunt bangs::, 2::bangs::, black hair, black eyes, tareme, ::dead eyes::, narrow face, thick eyebrows, straight eyebrows, pale skin, `,
-PERSONA_UC: `shiny eyes, moles, forehead, wide face, tsurime, narrow eyes, curtained bangs, parted hair, hair intake, freckles, spiky hair, messy hair, unnatural hair, wavy hair, curly hair, big breast, thick, muscular, short bangs, tied hair, `,
-VITTORIO: `1 boy,  ::adult, aged up::, mature male, muscular, handsome, perfect face, perfect anatomy, black hair, hair slicked back, slicked back bangs, purple eyes, thin eyebrows, a scar on mouth, short face, 2::tall::, emotionless, 0.1::tan::,
+<div id="ov-detail" class="ov" aria-hidden="true">
+  <button class="back" aria-label="뒤로">&lt;</button>
+  <div class="dwrap">
+    <div class="dphoto"><img alt=""><span class="dname"></span></div>
+    <div class="dbtns">
+      <button class="pill dcopy">COPY</button>
+      <a class="pill dassets" target="_blank" rel="noopener">ASSETS</a>
+    </div>
+  </div>
+</div>
 
--2::thick eyebrows, forked eyebrows, prominent chin::,
+<!-- 음악 -->
+<div id="cd">
+  <div class="dw"><div class="disc"></div></div>
+  <button class="case" aria-label="음악 재생"></button>
+  <span class="tm"></span>
+  <audio preload="none"></audio>
+</div>
 
-buisness suits, suit vest, necktie,`,
-VITTORIO_UC: `pale skin, makeup, wrinkles, beard, scar everywhere, long chin, forked eyebrows, moles, unnatural hair, long hair, wavy hair, curly hair, tsurime, accessory, `,
-LORENZO: `1 boy, mature male, aged up, adult, toned, silver hair, hair slicked back, pale skin, blue eyes, narrow eyes, half-closed eyes, short face, handsome, perfect face, perfect anatomy, very tall,
+<!-- 글꼴: Mona12 (SIL OFL), 도스샘물 — leedheo 제작, MIT, https://github.com/hurss/fonts -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="jelly" x="-20%" y="-20%" width="140%" height="140%">
+    <feTurbulence id="jt" type="fractalNoise" baseFrequency="0.008 0.014" numOctaves="2" seed="4"/>
+    <feDisplacementMap id="jd" in="SourceGraphic" scale="0" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
 
--2::long chin, long-shaped face, narrow face, forked eyebrows::,
-
-business suits, suit vest, necktie,`,
-LORENZO_UC: `makeup, wrinkles, beard, scar everywhere, long chin, forked eyebrows, moles, unnatural hair, long hair, wavy hair, curly hair, accessory, narrow face, long-shaped face,`,
-NACHO: `1 boy,  ::adult, aged up::, handsome, perfect face, perfect anatomy, black hair, yellow eyes, tsurime, thin eyebrows, burned scar on a eye, short face, 2::tall::, middle-parted hair, short hair, 0.2::tan::,
-
--2::long-shaped face, prominent chin::,
-
-buisness suits, white shirt, opened collar, jacket, suit pants, `,
-NACHO_UC: `pale skin, makeup, beard, scar everywhere, long chin, forked eyebrows, moles, red skin, long hair, accessory, narrow face, long-shaped face, tie, necktie,`,
-};
-/* real visible height (100svh is wrong in many in-app browsers) */
-const setVH = () => document.documentElement.style.setProperty("--vh", innerHeight + "px");
-setVH(); addEventListener("resize", setVH); addEventListener("orientationchange", () => setTimeout(setVH, 300));
-const PAIR_URL = "https://dpla6274.github.io/mRIo/index.html";
-const site = document.querySelector(".site");
-const touch = matchMedia("(hover: none)").matches;
-
-/* ---------- pages by #hash ---------- */
-const PAGES = ["main", "prompt", "banners"];
-function show() {
-  const p = location.hash.slice(1);
-  site.dataset.page = PAGES.includes(p) ? p : "main";
-  document.querySelector(".page." + site.dataset.page + " .head").prepend(player);
-  scrollTo(0, 0);
-  postit.classList.remove("revealed");
-  document.querySelectorAll(".friends a.on").forEach(a => a.classList.remove("on"));
-}
-addEventListener("hashchange", show);
-
-/* ---------- playlist: one track, keeps playing across pages ---------- */
-const audio = document.getElementById("audio"), player = document.getElementById("player");
-const track = document.getElementById("track"), fill = document.getElementById("fill"), knob = document.getElementById("knob");
-player.querySelector(".play").addEventListener("click", () => audio.paused ? audio.play() : audio.pause());
-player.querySelector(".prev").addEventListener("click", () => { audio.currentTime = Math.max(0, audio.currentTime - 10); });
-player.querySelector(".next").addEventListener("click", () => { if (audio.duration) audio.currentTime = Math.min(audio.duration - .1, audio.currentTime + 10); });
-audio.addEventListener("play", () => player.classList.add("on"));
-audio.addEventListener("pause", () => player.classList.remove("on"));
-function paint() {
-  const f = audio.duration ? audio.currentTime / audio.duration : 0;
-  fill.style.width = knob.style.left = (f * 100) + "%";
-}
-audio.addEventListener("timeupdate", paint); audio.addEventListener("loadedmetadata", paint);
-function seek(e) {
-  const r = track.getBoundingClientRect(), f = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
-  if (audio.duration) { audio.currentTime = f * audio.duration; paint(); }
-  else { audio.addEventListener("loadedmetadata", () => { audio.currentTime = f * audio.duration; }, { once: true }); audio.load(); }
-}
-track.addEventListener("pointerdown", e => { track.setPointerCapture(e.pointerId); seek(e); });
-track.addEventListener("pointermove", e => { if (track.hasPointerCapture(e.pointerId)) seek(e); });
-
-/* ---------- copy ---------- */
-const status = document.getElementById("status");
-async function copyText(t) {
-  try { await navigator.clipboard.writeText(t); return; } catch (e) {}
-  const ta = Object.assign(document.createElement("textarea"), { value: t });
-  ta.style.cssText = "position:fixed;opacity:0"; document.body.append(ta); ta.select();
-  document.execCommand("copy"); ta.remove();
-}
-document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", async () => {
-  await copyText(P[b.dataset.k]);
-  b.classList.add("on"); clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove("on"), 1400);
-  status.textContent = b.dataset.k.replace("_UC", " UC") + " 복사됨";
-}));
-
-/* ---------- PAIR post-it: hover swaps on desktop; on touch, 1st tap swaps, 2nd tap goes ---------- */
-const postit = document.getElementById("postit");
-postit.addEventListener("click", () => {
-  if (touch && !postit.classList.contains("revealed")) { postit.classList.add("revealed"); return; }
-  window.open(PAIR_URL, "_blank", "noopener"); postit.classList.remove("revealed");
-});
-
-/* ---------- banners: name on hover; on touch, 1st tap shows the name, 2nd tap goes ---------- */
-document.querySelectorAll(".friends a").forEach(a => {
-  const i = a.querySelector("img"); if (i) a.dataset.name = i.alt;
-  a.addEventListener("click", e => {
-    if (!touch || a.classList.contains("on")) return;
-    e.preventDefault(); document.querySelectorAll(".friends a.on").forEach(x => x.classList.remove("on")); a.classList.add("on");
-  });
-});
-
-/* ---------- character: limp, floppy, draggable ----------
-   five loose springs (tilt, drift x, drift y, shear, squash) with different speeds and very little
-   damping, so the body lags and keeps flopping after it is let go, like a rag doll */
-/* ===== 말랑거림 조절하는 곳 =====
-   K 안의 숫자 두 개 = [탄성, 감쇠]
-   - 탄성(앞 숫자): 작을수록 느릿느릿 흐물흐물, 클수록 빠르고 탱탱하게 제자리로 돌아옴 (보통 .01 ~ .08)
-   - 감쇠(뒤 숫자): 1에 가까울수록 오래 출렁거림, 작을수록 금방 멈춤 (보통 .85 ~ .97, 1 이상은 넣지 말 것)
-     r = 기울기(좌우로 갸웃) / x = 좌우 출렁임 / y = 위아래 출렁임 / k = 비틀림 / q = 말랑하게 늘어났다 줄어드는 정도
-   예) 더 오래 말랑거리게: q 뒤 숫자를 .935 → .96
-       더 흐물거리게: r, x 앞 숫자를 반으로 (.018 → .009, .014 → .007)
-   그 밖에 세기 조절 (전부 기본 1, 2면 두 배 / 0.5면 절반):
-   - SQUASH: 늘어나는 양
-   - TAP: 눌렀을 때 튕기는 세기
-   - SCROLL: 스크롤할 때 흔들리는 세기
-   - RELEASE: 드래그를 놓았을 때 말랑하게 출렁이는 세기 */
-const SQUASH = 1, TAP = 1, SCROLL = 1, RELEASE = 1;
-const S = {}, K = { r: [.018, .955], x: [.014, .96], y: [.022, .95], k: [.03, .94], q: [.05, .935] };   // [탄성, 감쇠]
-for (const n in K) S[n] = { v: 0, d: 0, t: 0 };                       // value, velocity, target
-let raf = 0, lastY = scrollY;
-const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-function wake() { if (!raf && !still) raf = requestAnimationFrame(tick); }
-function kick(o) { for (const n in o) S[n].d += o[n]; wake(); }
-function tick() {
-  let moving = false;
-  for (const n in S) {
-    const s = S[n], [st, dp] = (drag && (n === 'x' || n === 'y')) ? [.32, .62] : K[n];   // held: x/y stick close to the finger
-    s.d = (s.d + (s.t - s.v) * st) * dp; s.v += s.d;
-    if (Math.abs(s.v - s.t) > .01 || Math.abs(s.d) > .01) moving = true;
-  }
-  // a little cross-talk makes it floppier: drifting sideways drags the tilt and shear along late
-  S.r.d += S.x.d * .025; S.k.d -= S.x.d * .02; S.q.d += -S.y.d * .06;
-  S.r.v = Math.max(-16, Math.min(16, S.r.v)); S.k.v = Math.max(-11, Math.min(11, S.k.v));   // floppy, never flipped over
-  const c = document.querySelector(".page." + site.dataset.page + " .char");
-  if (c) c.style.transform = `translate(${S.x.v.toFixed(2)}%, ${S.y.v.toFixed(2)}%) rotate(${S.r.v.toFixed(2)}deg) skewX(${S.k.v.toFixed(2)}deg) scale(${(1 - S.q.v * SQUASH / 220).toFixed(4)}, ${(1 + S.q.v * SQUASH / 110).toFixed(4)})`;
-  raf = (moving || drag) ? requestAnimationFrame(tick) : 0;
-}
-/* tap: flops a different way each time */
-function flop() { const s = (Math.random() < .5 ? -1 : 1) * TAP; kick({ r: s * 4.2, x: -s * 1.8, y: -3.6 * TAP, k: s * 3.4, q: 7 * TAP }); }
-/* drag: follows the finger with a soft rubber band, leans into the motion, flops when let go */
-let drag = null;
-const band = (d, size) => d / size * 100;                     // follows the finger all the way
-document.querySelectorAll(".char").forEach(c => {
-  c.style.touchAction = "none";
-  c.addEventListener("pointerdown", e => {
-    if (still) return;
-    c.setPointerCapture(e.pointerId);
-    drag = { c, x0: e.clientX, y0: e.clientY, lx: e.clientX, ly: e.clientY, lt: performance.now(), vx: 0, vy: 0, moved: false };
-    wake();
-  });
-  c.addEventListener("pointermove", e => {
-    if (!drag || drag.c !== c) return;
-    const now = performance.now(), dt = Math.max(8, now - drag.lt);
-    drag.vx = drag.vx * .6 + (e.clientX - drag.lx) / dt * 16 * .4; drag.vy = drag.vy * .6 + (e.clientY - drag.ly) / dt * 16 * .4;
-    drag.lx = e.clientX; drag.ly = e.clientY; drag.lt = now;
-    const dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
-    if (Math.hypot(dx, dy) > 6) drag.moved = true;
-    const w = c.offsetWidth, h = c.offsetHeight;
-    S.x.t = band(dx, w); S.y.t = band(dy, h);
-    S.r.t = Math.max(-14, Math.min(14, drag.vx * 1.1 + S.x.t * .25));   // leans the way it is being pulled
-    S.k.t = Math.max(-10, Math.min(10, -drag.vx * .8));
-    S.q.t = Math.max(-10, Math.min(10, drag.vy * .9 + Math.abs(S.y.t) * .08 - Math.abs(S.x.t) * .06));
-    wake();
-  });
-  const end = () => {
-    if (!drag || drag.c !== c) return;
-    const d = drag; drag = null;
-    for (const n in S) S[n].t = 0;
-    if (!d.moved) { flop(); return; }
-    // let go: springs back home, and the stretch it built up is released as a jelly wobble
-    const dist = Math.hypot(S.x.v, S.y.v);
-    kick({ r: Math.max(-3, Math.min(3, d.vx * .15)) * RELEASE, q: Math.min(12, 3 + dist * .15) * RELEASE });
-  };
-  c.addEventListener("pointerup", end); c.addEventListener("pointercancel", end);
-});
-/* scroll: drifts against the scroll and keeps swaying a while */
-addEventListener("scroll", () => {
-  const d = scrollY - lastY; lastY = scrollY;
-  if (still || !d) return;
-  const f = Math.max(-1, Math.min(1, d / 30)) * SCROLL;
-  kick({ r: f * .9, x: -f * .25, y: f * 1.1, k: -f * .8, q: -f * 1.2 });
-}, { passive: true });
-
-show();
-</script>
+<script src="data.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
