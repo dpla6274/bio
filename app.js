@@ -193,7 +193,22 @@
     dots.appendChild(b);
   });
   const cur = () => Math.round(pager.scrollLeft / pager.clientWidth);
-  const go = i => pager.scrollTo({ left: i * pager.clientWidth, behavior: "smooth" });
+  // 천천히 넘기기 (약 1초, 부드럽게 감속)
+  let anim = 0;
+  const go = i => {
+    cancelAnimationFrame(anim);
+    const from = pager.scrollLeft, to = i * pager.clientWidth, t0 = performance.now(), dur = 1000;
+    if (Math.abs(to - from) < 2) return;
+    pager.style.scrollSnapType = "none";
+    const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    const step = now => {
+      const k = Math.min(1, (now - t0) / dur);
+      pager.scrollLeft = from + (to - from) * ease(k);
+      if (k < 1) anim = requestAnimationFrame(step);
+      else pager.style.scrollSnapType = "";
+    };
+    anim = requestAnimationFrame(step);
+  };
   const markDots = () => [...dots.children].forEach((d, i) => d.classList.toggle("on", i === cur()));
   markDots();
 
@@ -219,13 +234,14 @@
       e.preventDefault();
       if (Date.now() < wheelLock || Math.abs(dy) < 4) return;
       const next = Math.max(0, Math.min(pages.length - 1, cur() + (dy > 0 ? 1 : -1)));
-      if (next !== cur()) { go(next); wheelLock = Date.now() + 750; }
+      if (next !== cur()) { go(next); wheelLock = Date.now() + 1150; }
     }
   }, { passive: false });
 
   /* ---------- 배경 캐릭터 젤리 흔들림 ---------- */
   const bg = $("#bg"), jd = $("#jd"), jt = $("#jt");
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const light = !matchMedia("(hover: hover) and (min-width: 900px)").matches;   // 휴대폰: 무거운 SVG 필터 끄고 모양만 흔들기
   let energy = 0, t = 0, raf = 0;
 
   function kick(a) {
@@ -240,9 +256,11 @@
     const sx = 1 + 0.07 * w, sy = 1 - 0.07 * w;    // 눌렸다 늘어나기
     const sk = Math.sin(t * 6.5) * energy * 2.2;     // 흐물
     bg.style.transform = `scale(${sx},${sy}) skewX(${sk}deg)`;
-    jd.setAttribute("scale", (26 * energy).toFixed(2));
-    jt.setAttribute("baseFrequency", `${(0.007 + 0.002 * Math.sin(t * 2.3)).toFixed(4)} ${(0.013 + 0.003 * Math.cos(t * 1.7)).toFixed(4)}`);
-    bg.style.filter = "grayscale(1) url(#jelly)";
+    if (!light) {
+      jd.setAttribute("scale", (26 * energy).toFixed(2));
+      jt.setAttribute("baseFrequency", `${(0.007 + 0.002 * Math.sin(t * 2.3)).toFixed(4)} ${(0.013 + 0.003 * Math.cos(t * 1.7)).toFixed(4)}`);
+      bg.style.filter = "url(#jelly)";
+    }
     if (energy < 0.01) {
       energy = 0; raf = 0;
       bg.style.transform = ""; bg.style.filter = "";

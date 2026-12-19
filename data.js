@@ -9,7 +9,7 @@ const SITE = {
   handle: "@DPLA_6274",
   handleLink: "https://x.com/DPLA_6274",
   ask: "https://asked.kr/profile/DDPPLLAA?lang=ko",
-  background: "assets/char.webp",
+  background: "assets/char_g.webp",
 
   /* 음악: mp3를 assets에 넣고 파일 이름을 적으세요. cover는 CD 케이스 그림 */
   music: { file: "assets/track.mp3", cover: "assets/cover.jpg" },
@@ -43,28 +43,28 @@ const SITE = {
     {
       name: "MARIA",
       strip: "assets/chars/maria_strip.webp",       // 좁은 띠 사진
-      photo: "assets/chars/maria_standing.png",    // 펼친 띠·상세 사진
+      photo: "assets/chars/maria_standing.webp",    // 펼친 띠·상세 사진
       prompt: ``,
       note: ``,                                     // 상세 페이지 오른쪽에 쓸 글 (줄바꿈 그대로, ==형광펜==)
       characters: [
-        { name: "VITTORIO", strip: "assets/chars/vittorio_strip.webp", photo: "assets/chars/vittorio_standing.png", prompt: ``, note: ``,
+        { name: "VITTORIO", strip: "assets/chars/vittorio_strip.webp", photo: "assets/chars/vittorio_standing.webp", prompt: ``, note: ``,
           charPage: "https://caveduck.io/ko/share/characters/4dd9205a-b982-496f-9597-72c5ddfc8b49?rc=1qQMZ53X9o&_share_hash=" },
-        { name: "LORENZO", strip: "assets/chars/lorenzo_strip.webp", photo: "assets/chars/lorenzo_standing.png", prompt: ``, note: ``,
+        { name: "LORENZO", strip: "assets/chars/lorenzo_strip.webp", photo: "assets/chars/lorenzo_standing.webp", prompt: ``, note: ``,
           charPage: "https://caveduck.io/ko/share/characters/2f5c6c29-f511-4107-b9a4-8e16b5c477c0?rc=1qQMZ53X9o&_share_hash=" },
-        { name: "NACHO", strip: "assets/chars/nacho_strip.webp", photo: "assets/chars/nacho_standing.png", prompt: ``, note: ``,
+        { name: "NACHO", strip: "assets/chars/nacho_strip.webp", photo: "assets/chars/nacho_standing.webp", prompt: ``, note: ``,
           charPage: "https://caveduck.io/ko/share/characters/f4ffba34-daca-4c90-8b0d-3427a429e74d?rc=1qQMZ53X9o&_share_hash=" },
-        { name: "СЕМЁН", strip: "assets/chars/semyon_strip.webp", photo: "assets/chars/semyon_standing.png", prompt: ``, note: ``,
+        { name: "СЕМЁН", strip: "assets/chars/semyon_strip.webp", photo: "assets/chars/semyon_standing.webp", prompt: ``, note: ``,
           charPage: "https://share.crack.wrtn.ai/21goimc" },
       ],
     },
     {
       name: "ELŻA",
       strip: "assets/chars/elza_strip.webp",
-      photo: "assets/chars/elza_standing.png",
+      photo: "assets/chars/elza_standing.webp",
       prompt: ``,
       note: ``,
       characters: [
-        { name: "SLÍ", strip: "assets/chars/sli_strip.webp", photo: "assets/chars/sli_standing.png", prompt: ``, note: ``,
+        { name: "SLÍ", strip: "assets/chars/sli_strip.webp", photo: "assets/chars/sli_standing.webp", prompt: ``, note: ``,
           charPage: "https://caveduck.io/ko/share/characters/2dc711aa-75f0-426b-9ca6-096b1f4ac322?rc=1qQMZ53X9o&_share_hash=" },
       ],
     },
