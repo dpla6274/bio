@@ -35,32 +35,37 @@ const SITE = {
 
   /* PROMPT
      페르소나 → 관련 캐릭터 순서.
-     캐릭터를 추가하려면 { name, strip, photo, prompt, assets } 한 덩어리를 복사해서 붙이세요.
+     캐릭터를 추가하려면 { name, strip, photo, prompt, note, charPage } 한 덩어리를 복사해서 붙이세요.
      strip = 좁은 띠 사진, photo = 펼친 띠·상세 사진(832×1216). strip을 비우면 photo를 씁니다.
-     assets는 그 캐릭터의 ASSETS 버튼이 열 주소. */
+     charPage = CHAR PAGE 버튼이 열 주소, note = 상세 페이지 오른쪽 글. */
+  promptLabel: "4.5/5 공용",
   personas: [
     {
       name: "MARIA",
-      strip: "",            // 좁은 띠에 보일 사진 (예: "assets/maria-strip.jpg")
-      photo: "assets/maria standing.webp",            // 펼친 띠·상세 페이지 사진 832×1216 (예: "assets/maria.jpg")
-      prompt: `1 girl,  ::adult, aged up::, mature female, skinny, slender, perfect face, perfect anatomy, pale skin, narrow face, black hair, long hair, 2::straight hair::, 2::blunt bangs::, 2::bangs::, black eyes, tareme, downturned eyes, 2::dead eyes::, thick eyebrows, straight eyebrows, narrow face, small breasts, 0.8::flat breasts::, -1.4::forehead::, `,
+      strip: "assets/chars/maria_strip.webp",       // 좁은 띠 사진
+      photo: "assets/chars/maria_standing.png",    // 펼친 띠·상세 사진
+      prompt: ``,
+      note: ``,                                     // 상세 페이지 오른쪽에 쓸 글 (줄바꿈 그대로, ==형광펜==)
       characters: [
-        { name: "VITTORIO", strip: "", photo: "assets/vittorio standing.webp", prompt: `1 boy, 2::adult, aged up::, mature male, muscular, 0.2::wide shoulders::, handsome, perfect face, perfect anatomy, black hair, short hair, hair slicked back, slicked back bangs, violet eyes, narrow eyes, 2::thin eyebrows::, a scar on mouth, ::tall::, emotionless, expressionless, 0.1::tan::, 
-
--2::thick eyebrows, curly hair, long hair::, -0.8::jitome, tsurime, long chin::, -0.5::fluffy hair::, -1::wide forehead::, 
-
-suit jacket, necktie, suit vest, jacket, suit pants, dress shoes,`, assets: "https://caveduck.io/ko/share/characters/4dd9205a-b982-496f-9597-72c5ddfc8b49?rc=1qQMZ53X9o&_share_hash=" },
-        { name: "LORENZO",  strip: "", photo: "", prompt: ``, assets: "" },
-        { name: "NACHO",    strip: "", photo: "", prompt: ``, assets: "" },
+        { name: "VITTORIO", strip: "assets/chars/vittorio_strip.webp", photo: "assets/chars/vittorio_standing.png", prompt: ``, note: ``,
+          charPage: "https://caveduck.io/ko/share/characters/4dd9205a-b982-496f-9597-72c5ddfc8b49?rc=1qQMZ53X9o&_share_hash=" },
+        { name: "LORENZO", strip: "assets/chars/lorenzo_strip.webp", photo: "assets/chars/lorenzo_standing.png", prompt: ``, note: ``,
+          charPage: "https://caveduck.io/ko/share/characters/2f5c6c29-f511-4107-b9a4-8e16b5c477c0?rc=1qQMZ53X9o&_share_hash=" },
+        { name: "NACHO", strip: "assets/chars/nacho_strip.webp", photo: "assets/chars/nacho_standing.png", prompt: ``, note: ``,
+          charPage: "https://caveduck.io/ko/share/characters/f4ffba34-daca-4c90-8b0d-3427a429e74d?rc=1qQMZ53X9o&_share_hash=" },
+        { name: "СЕМЁН", strip: "assets/chars/semyon_strip.webp", photo: "assets/chars/semyon_standing.png", prompt: ``, note: ``,
+          charPage: "https://share.crack.wrtn.ai/21goimc" },
       ],
     },
     {
       name: "ELŻA",
-      strip: "",
-      photo: "",
+      strip: "assets/chars/elza_strip.webp",
+      photo: "assets/chars/elza_standing.png",
       prompt: ``,
+      note: ``,
       characters: [
-        { name: "SLÍ", strip: "", photo: "", prompt: ``, assets: "" },
+        { name: "SLÍ", strip: "assets/chars/sli_strip.webp", photo: "assets/chars/sli_standing.png", prompt: ``, note: ``,
+          charPage: "https://caveduck.io/ko/share/characters/2dc711aa-75f0-426b-9ca6-096b1f4ac322?rc=1qQMZ53X9o&_share_hash=" },
       ],
     },
   ],

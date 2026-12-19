@@ -58,14 +58,32 @@
     el.innerHTML = `<span class="nm">${esc(name)}</span>`;
     return photo(el, src, pos);
   };
+  // 캐릭터 띠: 사진은 안쪽 레이어에 살짝 기울여서
+  let tiltN = 0;
+  const TILTS = [-6, 5, -3.5, 6.5, -5, 3];
+  const XPOS = [74, 26, 82, 36, 64, 18];   // 띠마다 그림을 왼쪽·오른쪽으로 다르게
+  const cstrip = (tag, name, src, cls = "") => {
+    const el = document.createElement(tag);
+    el.className = "ph cs " + cls;
+    el.innerHTML = `<span class="img"></span><span class="nm">${esc(name)}</span>`;
+    const im = el.firstChild;
+    if (src) im.style.backgroundImage = `url("${src}")`;
+    const x = XPOS[tiltN % XPOS.length];
+    im.style.setProperty("--x", x + "%");
+    if (x < 50) el.classList.add("flip");     // 그림이 왼쪽이면 이름은 오른쪽
+    im.style.setProperty("--tilt", TILTS[tiltN++ % TILTS.length] + "deg");
+    return el;
+  };
 
   // PROMPT 첫 화면
   const personasEl = $("#personas");
   SITE.personas.forEach((p, i) => {
-    const b = strip("button", p.name, p.strip || p.photo);
+    const b = cstrip("button", p.name, p.strip || p.photo);
     b.addEventListener("click", () => openGroup(i));
     personasEl.appendChild(b);
   });
+
+  $("#promptlabel").textContent = SITE.promptLabel || "";
 
   // BANNERS
   $("#bannerlabel").textContent = SITE.bannerLabel || "";
@@ -115,11 +133,11 @@
   function openGroup(i) {
     const p = SITE.personas[i];
     const gm = $(".gm", ovG), gc = $(".gc", ovG);
-    gm.innerHTML = ""; gc.innerHTML = "";
+    gm.innerHTML = ""; gc.innerHTML = ""; tiltN = 0;
     const people = [{ ...p, lead: true }, ...p.characters];
     people.forEach(c => {
       // 모바일: 누르거나 COPY → 띠가 세로로 펼쳐짐, 펼쳐진 띠를 한 번 더 누르면 상세
-      const m = strip("div", c.name, c.strip || c.photo);
+      const m = cstrip("div", c.name, c.strip || c.photo);
       m.setAttribute("role", "button"); m.tabIndex = 0;
       const big = document.createElement("span");
       big.className = "big";
@@ -151,7 +169,8 @@
     nb.addEventListener("click", () => copy(c.prompt || "", nb));
     old.replaceWith(nb);
     const as = $(".dassets", ovD);
-    if (!c.lead) { as.style.display = ""; as.href = c.assets || "#"; } else as.style.display = "none";
+    if (!c.lead) { as.style.display = ""; as.href = c.charPage || "#"; } else as.style.display = "none";
+    $(".dnote", ovD).innerHTML = (c.note || "").trim().split("\n").map(l => `<p>${hl(l) || "&nbsp;"}</p>`).join("");
     open(ovD);
     history.pushState({ ov: "d" }, "");
   }
@@ -187,6 +206,22 @@
     if (e.key === "ArrowRight") go(Math.min(pages.length - 1, cur() + 1));
     if (e.key === "ArrowLeft") go(Math.max(0, cur() - 1));
   });
+
+  // PC: 마우스 휠로 페이지 넘기기 (페이지 안에 더 내릴 내용이 있으면 먼저 그걸 스크롤)
+  let wheelLock = 0;
+  pager.addEventListener("wheel", e => {
+    if (!matchMedia("(hover: hover) and (min-width: 900px)").matches) return;
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;          // 트랙패드 가로 스와이프는 그대로
+    const pg = pages[cur()], dy = e.deltaY;
+    const atEnd = pg.scrollTop + pg.clientHeight >= pg.scrollHeight - 2;
+    const atTop = pg.scrollTop <= 0;
+    if ((dy > 0 && atEnd) || (dy < 0 && atTop)) {
+      e.preventDefault();
+      if (Date.now() < wheelLock || Math.abs(dy) < 4) return;
+      const next = Math.max(0, Math.min(pages.length - 1, cur() + (dy > 0 ? 1 : -1)));
+      if (next !== cur()) { go(next); wheelLock = Date.now() + 750; }
+    }
+  }, { passive: false });
 
   /* ---------- 배경 캐릭터 젤리 흔들림 ---------- */
   const bg = $("#bg"), jd = $("#jd"), jt = $("#jt");

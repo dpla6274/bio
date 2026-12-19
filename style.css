@@ -233,3 +233,74 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #banners .ph .nm{opacity:0;transition:opacity .25s}
 #banners .ph.show:before,#banners .ph.show .nm{opacity:1}
 @media (hover:hover){#banners .ph:hover:before,#banners .ph:hover .nm{opacity:1}}
+
+/* ================= 5차 ================= */
+/* PC MAIN: 캐릭터를 칸 가운데에 */
+@media (min-width:900px){
+  #p-main .snap2{padding-top:0;align-self:center;justify-content:center;display:flex}
+  #p-main .pair{margin:90px auto 0}
+}
+
+/* < 버튼: 진하게 */
+.back,.back.light{color:var(--ink)!important;mix-blend-mode:normal!important}
+
+/* PROMPT 첫 화면: 여백 + 4.5/5 공용 */
+#promptlabel{font-family:var(--pix);font-size:12px;letter-spacing:0;opacity:.7;margin:30px 0 26px;-webkit-font-smoothing:none}
+#p-prompt{padding-top:92px}
+.strips{padding:0 26px}
+.strips .ph{height:min(240px,30vh);margin-bottom:14px}
+@media (min-width:900px){
+  #p-prompt{padding-bottom:60px}
+  .strips{max-width:1000px;margin:0 auto;height:min(62vh,560px)!important;gap:14px}
+}
+
+/* 캐릭터 띠: 카드 배경 + 안쪽 사진 살짝 기울이기 */
+.ph.cs{background:#dcdad4;overflow:hidden}
+.ph.cs:before{display:none}
+.ph.cs .img{position:absolute;inset:-12%;z-index:0;background:center 32%/cover no-repeat;transform:rotate(var(--tilt,0deg)) scale(1.02);transition:transform .5s cubic-bezier(.3,.7,.2,1),opacity .35s}
+.ph.cs:hover .img{transform:rotate(calc(var(--tilt,0deg) * -1)) scale(1.06)}
+.gm .ph.cs .img{background-position:center 30%}
+.gm .ph.cs.wide .img{opacity:0;transform:rotate(0) scale(1.1)}
+.gm .ph .big{z-index:1}
+.ph.cs .nm{z-index:2}.ph.cs .pill{z-index:3}
+
+/* 상세 페이지: 오른쪽 글 + 버튼 */
+.dside{position:relative}
+.dnote{padding:26px 26px 0;text-align:right}
+.dnote p{font-family:var(--pix);font-size:12px;line-height:1.75;-webkit-font-smoothing:none}
+.dnote:empty{display:none}
+@media (min-width:900px){
+  .dwrap{align-items:stretch}
+  .dside{flex:1;height:100%}
+  .dnote{position:absolute;right:110px;top:28%;padding:0;max-width:60%}
+  .dbtns{position:absolute;left:48px;bottom:48px;padding:0}
+}
+@media (min-width:900px){.strips .ph{height:auto!important;margin:0}}
+.dphoto:not(.empty){background:none}
+.gc .ph{background-color:#dcdad4}
+
+/* ================= 6차: 틀 없음, 전체 이미지 맞춤(확대 없음) ================= */
+.ph.cs{background:transparent!important;overflow:visible}
+.ph.cs .img{inset:6px 0;background-size:contain!important;background-position:center!important;transform:rotate(var(--tilt,0deg))!important}
+.ph.cs:hover .img{transform:rotate(calc(var(--tilt,0deg) * -1))!important}
+.gm .ph.cs.wide .img{opacity:0}
+.gm .ph .big{background-size:contain!important;background-position:center!important;background-color:transparent!important}
+.gc .ph{background-color:transparent!important;background-size:contain!important;background-position:center bottom!important}
+.dphoto img{object-fit:contain}
+/* 틀 없는 띠: 글자는 진하게, 펼쳤을 때(사진 위)만 difference */
+.ph.cs .nm{color:var(--ink)!important;mix-blend-mode:normal!important}
+.ph.cs .pill.dif{color:var(--ink);border-color:var(--ink);mix-blend-mode:normal}
+.gm .ph.cs.wide .nm{color:#fff!important;mix-blend-mode:difference!important}
+.gm .ph.cs.wide .pill.dif{color:#fff;border-color:#fff;mix-blend-mode:difference}
+
+/* ================= 7차 ================= */
+/* 반복 무늬(검은 조각) 없애기 */
+.ph.cs .img,.gm .ph .big,.gc .ph{background-repeat:no-repeat!important}
+/* 띠마다 그림 위치를 왼쪽·오른쪽으로 */
+.ph.cs .img{background-position:var(--x,50%) center!important}
+.ph.cs.flip .nm{left:auto;right:26px;text-align:right}
+/* 띠 페이지 COPY: 펼쳤을 때만 */
+.gm .ph .pill{display:none}
+.gm .ph.wide .pill{display:inline-flex}
+.gm .ph.flip.wide .nm{left:26px;right:auto}
+.gc .ph .pill{display:none}
