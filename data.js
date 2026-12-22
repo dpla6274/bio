@@ -83,7 +83,7 @@ beige dress shirt, collared shirt, -1::necktie::, suit, suit pants, dress shoes,
       ],
     },
     {
-      name: "ELŻA",
+      name: "ELŽA",
       strip: "assets/chars/elza_strip.webp",
       photo: "assets/chars/elza_standing.webp",
       prompt: `1 girl, 2::aged up, adult::, mature female, slender, perfect face, perfect body, medium breasts, fair skin, blonde hair, fluffy hair, braided ponytail, curtained hair, pale green eyes, droopy eyebrows, 2::tired eyes::, mole under eye, tired, elegant, narrow face, hair over shoulder, 0.4::voluminous hair::, voluminous body,
@@ -114,7 +114,7 @@ beige jumpsuit, workwear, long sleeve jumpsuit, black t-shirt inside, work boots
     { name: "빈계정", url: "https://p3e9k.naru.pub/#", img: "assets/p3e9k_1.jpg", pos: "50% 5%" },
     { name: "틸하트", url: "https://hearttoteal.lovable.app/", img: "assets/teal_1.jpg", pos: "50% 40%" },
     { name: "Secret Lucky Charm", url: "https://palely.me/@somed4y/", img: "https://lwudusogucvuiwglulzh.supabase.co/storage/v1/object/public/images/sites/fa060429-6f78-4da3-a2de-e12a84c5a968/sitebn_1792158424371.jpg" },
-    { name: "쎄요", url: "https://xn--ob0bl61cehi.com/", img: "assets/sseyo.jpg", pos: "50% 50%" },
+    { name: "쎄요", url: "https://luvinfo.me/90s", img: "assets/sseyo.jpg", pos: "50% 50%" },
     { name: "W", url: "https://wol-ai-chat.tistory.com/", img: "assets/W.jpg", pos: "50% 50%" },
   ],
 };
