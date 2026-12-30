@@ -18,7 +18,7 @@ const SITE = {
   pair: {
     img: "assets/pair.webp",
     text: "We need to move. Now. North, then west.",
-    url: "https://dpla6274.github.io/mRIo/",
+    url: "https://dpla6274.github.io/vittoRIa/",
   },
 
   /* MAIN 문구
