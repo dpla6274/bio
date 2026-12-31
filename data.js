@@ -116,5 +116,6 @@ beige jumpsuit, workwear, long sleeve jumpsuit, black t-shirt inside, work boots
     { name: "Secret Lucky Charm", url: "https://palely.me/@somed4y/", img: "https://lwudusogucvuiwglulzh.supabase.co/storage/v1/object/public/images/sites/fa060429-6f78-4da3-a2de-e12a84c5a968/sitebn_1792158424371.jpg" },
     { name: "쎄요", url: "https://luvinfo.me/90s", img: "assets/sseyo.jpg", pos: "50% 50%" },
     { name: "W", url: "https://wol-ai-chat.tistory.com/", img: "assets/W.jpg", pos: "50% 50%" },
+    { name: "", url: "https://wu4ayee.luv3r.me/", img: "assets/neu.jpg", pos: "50% 50%" },
   ],
 };
